@@ -1,0 +1,32 @@
+# Environment & secrets (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.fastembed_cache/
+
+# Node.js / Next.js / TypeScript SDK
+node_modules/
+frontend/.next/
+frontend/out/
+sdk/typescript/dist/
+*.tsbuildinfo
+
+# Local databases & OS/IDE artifacts
+*.db
+*.sqlite3
+.DS_Store
+Thumbs.db
+.idea/

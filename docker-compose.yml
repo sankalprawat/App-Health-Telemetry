@@ -1,0 +1,58 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    container_name: apphealthtele-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-apphealth}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-apphealth_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-apphealthtele}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-apphealth} -d ${POSTGRES_DB:-apphealthtele}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: apphealthtele-backend
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://apphealth:apphealth_dev_password@db:5432/apphealthtele}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      ALLOW_PRIVATE_AI_BASE_URLS: ${ALLOW_PRIVATE_AI_BASE_URLS:-false}
+      ALLOWED_AI_BASE_HOSTS: ${ALLOWED_AI_BASE_HOSTS:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    container_name: apphealthtele-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:

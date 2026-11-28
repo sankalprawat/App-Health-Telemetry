@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apphealthtele-sdk"
+version = "0.1.0"
+description = "Zero-dependency non-blocking push telemetry SDK for AppHealthTele (FastAPI / Starlette)"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["apphealthtele_sdk*"]
