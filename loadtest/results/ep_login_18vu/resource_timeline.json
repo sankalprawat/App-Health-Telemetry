@@ -1,0 +1,227 @@
+[
+  {
+    "t": 0.0,
+    "uvicorn_cpu_pct": 0.0,
+    "system_cpu_pct": 0.0,
+    "uvicorn_rss_mb": 127.56,
+    "uvicorn_threads": 18,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 0.51,
+    "uvicorn_cpu_pct": 0.0,
+    "system_cpu_pct": 7.6,
+    "uvicorn_rss_mb": 127.56,
+    "uvicorn_threads": 18,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 1.03,
+    "uvicorn_cpu_pct": 0.0,
+    "system_cpu_pct": 18.4,
+    "uvicorn_rss_mb": 127.56,
+    "uvicorn_threads": 18,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 1.53,
+    "uvicorn_cpu_pct": 0.0,
+    "system_cpu_pct": 9.4,
+    "uvicorn_rss_mb": 127.56,
+    "uvicorn_threads": 18,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 2.09,
+    "uvicorn_cpu_pct": 1030.0,
+    "system_cpu_pct": 86.2,
+    "uvicorn_rss_mb": 129.47,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 2.61,
+    "uvicorn_cpu_pct": 1158.4,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.47,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 3.15,
+    "uvicorn_cpu_pct": 1182.5,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.47,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 3.71,
+    "uvicorn_cpu_pct": 1157.7,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.48,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 4.25,
+    "uvicorn_cpu_pct": 1153.1,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.5,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 4.79,
+    "uvicorn_cpu_pct": 1181.2,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.5,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 5.35,
+    "uvicorn_cpu_pct": 1174.7,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.5,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 5.88,
+    "uvicorn_cpu_pct": 1179.6,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.5,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 6.42,
+    "uvicorn_cpu_pct": 1193.7,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.5,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 6.97,
+    "uvicorn_cpu_pct": 1156.9,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.5,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 7.52,
+    "uvicorn_cpu_pct": 1205.9,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.49,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 8.06,
+    "uvicorn_cpu_pct": 1183.0,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.49,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 8.59,
+    "uvicorn_cpu_pct": 1172.8,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.49,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 9.13,
+    "uvicorn_cpu_pct": 1215.1,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.49,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 9.65,
+    "uvicorn_cpu_pct": 1177.9,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.49,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 10.19,
+    "uvicorn_cpu_pct": 1168.5,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.49,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 10.71,
+    "uvicorn_cpu_pct": 1176.1,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.49,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 11.27,
+    "uvicorn_cpu_pct": 1209.9,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.49,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 11.79,
+    "uvicorn_cpu_pct": 1185.5,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.49,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 12.34,
+    "uvicorn_cpu_pct": 1193.1,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.49,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  },
+  {
+    "t": 12.89,
+    "uvicorn_cpu_pct": 1198.6,
+    "system_cpu_pct": 100.0,
+    "uvicorn_rss_mb": 129.48,
+    "uvicorn_threads": 33,
+    "db_size_mb": 6.676,
+    "journal_active": false
+  }
+]

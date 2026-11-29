@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,POST /ingest (50+10),LocustBadStatusCode(code=500),9,2026-11-28T16:10:06Z,2026-11-28T16:10:09Z

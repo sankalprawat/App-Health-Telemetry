@@ -1,0 +1,18 @@
+{
+  "db_path": "C:\\Users\\sanka\\OneDrive\\Desktop\\AppHealthTele\\loadtest\\perf_test.db",
+  "user_id": "11ee3670-9462-4377-8912-69db338288d3",
+  "email": "perf@example.com",
+  "password": "PerfTestPassword123!",
+  "jwt_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMWVlMzY3MC05NDYyLTQzNzctODkxMi02OWRiMzM4Mjg4ZDMiLCJleHAiOjE3OTU5Njc5OTZ9.0_FZciFc4P5uUEwDMGb205pf5WaaDZMr1611BOtcCYQ",
+  "project_id": "36fb33bb-ee40-4555-bae4-ab3772b7a03e",
+  "secondary_project_id": "7251c51d-49eb-4879-9d49-fc3dbcddc3b1",
+  "api_key": "aht_live_sEo1cy7R_OCC5Pd29LatA8NerFRtXFpKypT55pYqPSY",
+  "sample_incident_id": "c743234d-0b77-4064-8828-bbf54bdcd339",
+  "seeded_counts": {
+    "primary_http_events": 10000,
+    "secondary_http_events": 500,
+    "llm_spans": 2500,
+    "incidents": 25,
+    "commits": 15
+  }
+}

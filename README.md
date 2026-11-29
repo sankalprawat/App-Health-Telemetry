@@ -30,8 +30,8 @@ cp .env.example .env
 docker compose up --build
 ```
 
-- **Dashboard:** http://localhost:3000
-- **FastAPI Docs:** http://localhost:8000/docs
+- **Dashboard:** http://localhost:3100
+- **FastAPI Docs:** http://localhost:8100/docs
 - **PostgreSQL + pgvector:** `localhost:5432`
 
 Inside the dashboard sidebar, click **Seed Demo Project** to explore 6 hours of baseline HTTP/LLM/Git telemetry immediately, then use the **Chaos Mode Controls** to inject live anomalies.
@@ -47,7 +47,7 @@ python -m venv .venv
 # Windows: .\.venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
 pytest -v
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8100
 ```
 
 ### Frontend (Next.js 16 + Tailwind CSS v4)
@@ -64,7 +64,7 @@ npm run dev
 
   const telemetry = new TelemetryClient({
     apiKey: process.env.APPHEALTHTELE_API_KEY!,
-    endpoint: "http://localhost:8000",
+    endpoint: "http://localhost:8100",
   });
 
   export const POST = withTelemetry(telemetry, "/api/chat", async (req) => {
@@ -81,7 +81,7 @@ npm run dev
   from fastapi import FastAPI
   from apphealthtele_sdk import AppHealthMiddleware, TelemetryClient, trace_llm_call
 
-  telemetry = TelemetryClient(api_key="aht_live_...", endpoint="http://localhost:8000")
+  telemetry = TelemetryClient(api_key="aht_live_...", endpoint="http://localhost:8100")
   app = FastAPI()
   app.add_middleware(AppHealthMiddleware, client=telemetry)
 

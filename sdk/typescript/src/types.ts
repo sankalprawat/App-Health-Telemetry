@@ -35,7 +35,7 @@ export type FetchLike = (
 export interface TelemetryConfig {
   /** Project API key generated in the AppHealthTele dashboard (aht_live_...) */
   apiKey: string;
-  /** Base URL (e.g. http://localhost:8000) or full /api/v1/ingest endpoint */
+  /** Base URL (e.g. http://localhost:8100) or full /api/v1/ingest endpoint */
   endpoint?: string;
   /** Flush when queued items reach this threshold (default: 50) */
   batchSize?: number;

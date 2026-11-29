@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { DashboardProvider } from "@/components/dashboard/DashboardContext";
-import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { DashboardShell } from "@/components/layout/DashboardShell";
+import { DashboardProvider } from "@/context/DashboardContext";
 
 export const metadata: Metadata = {
   title: "Dashboard — AppHealthTele",

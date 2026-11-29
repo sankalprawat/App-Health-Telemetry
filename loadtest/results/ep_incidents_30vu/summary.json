@@ -1,0 +1,82 @@
+{
+  "scenario": "ep_incidents_30vu",
+  "elapsed_s": 13.5,
+  "exit_code": 0,
+  "locust": {
+    "aggregated": {
+      "type": "",
+      "name": "Aggregated",
+      "requests": 1679,
+      "failures": 0,
+      "error_rate_pct": 0.0,
+      "rps": 152.19,
+      "avg_ms": 194.5,
+      "min_ms": 38.0,
+      "p50_ms": 170.0,
+      "p95_ms": 420.0,
+      "p99_ms": 610.0,
+      "max_ms": 1354.2
+    },
+    "endpoints": [
+      {
+        "type": "GET",
+        "name": "GET /incidents",
+        "requests": 1298,
+        "failures": 0,
+        "error_rate_pct": 0.0,
+        "rps": 117.65,
+        "avg_ms": 188.7,
+        "min_ms": 38.0,
+        "p50_ms": 160.0,
+        "p95_ms": 410.0,
+        "p99_ms": 620.0,
+        "max_ms": 1354.2
+      },
+      {
+        "type": "GET",
+        "name": "GET /incidents/:id",
+        "requests": 381,
+        "failures": 0,
+        "error_rate_pct": 0.0,
+        "rps": 34.53,
+        "avg_ms": 214.0,
+        "min_ms": 54.4,
+        "p50_ms": 190.0,
+        "p95_ms": 440.0,
+        "p99_ms": 580.0,
+        "max_ms": 1280.7
+      }
+    ],
+    "failures": [],
+    "history_rows": 69
+  },
+  "resources": {
+    "sample_count": 27,
+    "uvicorn_cpu_avg_pct": 132.2,
+    "uvicorn_cpu_peak_pct": 225.2,
+    "system_cpu_avg_pct": 42.5,
+    "system_cpu_peak_pct": 81.0,
+    "uvicorn_rss_start_mb": 109.98,
+    "uvicorn_rss_end_mb": 115.93,
+    "uvicorn_rss_peak_mb": 122.4,
+    "uvicorn_threads_peak": 24
+  },
+  "db_before": {
+    "db_size_mb": 6.676,
+    "row_counts": {
+      "http_events": 10500,
+      "llm_spans": 2500,
+      "incidents": 25,
+      "git_commits": 15
+    }
+  },
+  "db_after": {
+    "db_size_mb": 6.676,
+    "row_counts": {
+      "http_events": 10500,
+      "llm_spans": 2500,
+      "incidents": 25,
+      "git_commits": 15
+    }
+  }
+}

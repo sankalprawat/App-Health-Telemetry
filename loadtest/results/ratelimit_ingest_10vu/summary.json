@@ -1,0 +1,75 @@
+{
+  "scenario": "ratelimit_ingest_10vu",
+  "elapsed_s": 16.07,
+  "exit_code": 1,
+  "locust": {
+    "aggregated": {
+      "type": "",
+      "name": "Aggregated",
+      "requests": 9872,
+      "failures": 9572,
+      "error_rate_pct": 96.96,
+      "rps": 702.01,
+      "avg_ms": 12.5,
+      "min_ms": 0.4,
+      "p50_ms": 4.0,
+      "p95_ms": 7.0,
+      "p99_ms": 77.0,
+      "max_ms": 6142.2
+    },
+    "endpoints": [
+      {
+        "type": "POST",
+        "name": "POST /ingest (50+10)",
+        "requests": 9872,
+        "failures": 9572,
+        "error_rate_pct": 96.96,
+        "rps": 702.01,
+        "avg_ms": 12.5,
+        "min_ms": 0.4,
+        "p50_ms": 4.0,
+        "p95_ms": 7.0,
+        "p99_ms": 77.0,
+        "max_ms": 6142.2
+      }
+    ],
+    "failures": [
+      {
+        "method": "POST",
+        "name": "POST /ingest (50+10)",
+        "error": "LocustBadStatusCode(code=429)",
+        "occurrences": 9572
+      }
+    ],
+    "history_rows": 59
+  },
+  "resources": {
+    "sample_count": 32,
+    "uvicorn_cpu_avg_pct": 57.2,
+    "uvicorn_cpu_peak_pct": 160.1,
+    "system_cpu_avg_pct": 13.9,
+    "system_cpu_peak_pct": 24.0,
+    "uvicorn_rss_start_mb": 93.84,
+    "uvicorn_rss_end_mb": 106.32,
+    "uvicorn_rss_peak_mb": 107.07,
+    "uvicorn_threads_peak": 20
+  },
+  "db_before": {
+    "db_size_mb": 6.676,
+    "row_counts": {
+      "http_events": 10500,
+      "llm_spans": 2500,
+      "incidents": 25,
+      "git_commits": 15
+    }
+  },
+  "db_after": {
+    "db_size_mb": 15.953,
+    "row_counts": {
+      "http_events": 25500,
+      "llm_spans": 5500,
+      "incidents": 27,
+      "git_commits": 15
+    }
+  }
+}

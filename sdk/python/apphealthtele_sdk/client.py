@@ -26,7 +26,7 @@ class TelemetryClient:
     def __init__(
         self,
         api_key: str,
-        endpoint: str = "http://localhost:8000",
+        endpoint: str = "http://localhost:8100",
         *,
         batch_size: int = 50,
         flush_interval_s: float = 5.0,

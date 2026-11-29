@@ -12,6 +12,7 @@ import {
 } from "recharts";
 import {
   ACTIVE_POINT_DOT,
+  CHART_COLORS,
   CHART_GRID_STROKE,
   CHART_MARGIN_DEFAULT,
   CHART_TICK_STYLE,
@@ -19,7 +20,7 @@ import {
   SINGLE_POINT_DOT,
   TelemetryTooltip,
 } from "@/components/charts/ChartTooltip";
-import type { TimeSeriesPoint, TimeWindow } from "@/lib/api";
+import type { TimeSeriesPoint, TimeWindow } from "@/services/types";
 import {
   formatBucketTime,
   formatCompactNumber,
@@ -46,14 +47,17 @@ function renderLlmTooltip(props: CustomTooltipProps) {
 export interface LlmSpendChartProps {
   data: Array<Pick<TimeSeriesPoint, "timestamp" | "llm_tokens" | "llm_cost_usd">>;
   window?: TimeWindow;
+  hiddenSeries?: ReadonlySet<string>;
 }
 
 export const LlmSpendChart = memo(function LlmSpendChart({
   data,
   window = "24h",
+  hiddenSeries,
 }: LlmSpendChartProps) {
   const uid = useId().replace(/:/g, "");
   const tokGradId = `llmTok-${uid}`;
+  const costGradId = `llmCost-${uid}`;
 
   const formatXAxis = useCallback(
     (v: string | number) => formatBucketTime(String(v), window),
@@ -62,7 +66,7 @@ export const LlmSpendChart = memo(function LlmSpendChart({
 
   if (data.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center text-xs text-zinc-500 dark:text-zinc-400">
+      <div className="flex h-64 items-center justify-center text-xs text-text-muted">
         No LLM token telemetry in this window yet.
       </div>
     );
@@ -76,18 +80,42 @@ export const LlmSpendChart = memo(function LlmSpendChart({
         <AreaChart data={data} margin={CHART_MARGIN_DEFAULT}>
           <defs>
             <linearGradient id={tokGradId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#38bdf8" stopOpacity={0.25} />
-              <stop offset="95%" stopColor="#38bdf8" stopOpacity={0} />
+              <stop
+                offset="0%"
+                stopColor={CHART_COLORS.violet}
+                stopOpacity={0.26}
+              />
+              <stop
+                offset="100%"
+                stopColor={CHART_COLORS.violet}
+                stopOpacity={0}
+              />
+            </linearGradient>
+            <linearGradient id={costGradId} x1="0" y1="0" x2="0" y2="1">
+              <stop
+                offset="0%"
+                stopColor={CHART_COLORS.magenta}
+                stopOpacity={0.22}
+              />
+              <stop
+                offset="100%"
+                stopColor={CHART_COLORS.magenta}
+                stopOpacity={0}
+              />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_STROKE} />
+          <CartesianGrid
+            vertical={false}
+            strokeDasharray="3 3"
+            stroke={CHART_GRID_STROKE}
+          />
           <XAxis
             dataKey="timestamp"
             tickFormatter={formatXAxis}
             tick={CHART_TICK_STYLE}
             axisLine={false}
             tickLine={false}
-            minTickGap={24}
+            minTickGap={26}
           />
           <YAxis
             yAxisId="tokens"
@@ -96,7 +124,7 @@ export const LlmSpendChart = memo(function LlmSpendChart({
             tick={CHART_TICK_STYLE}
             axisLine={false}
             tickLine={false}
-            width={56}
+            width={52}
           />
           <YAxis
             yAxisId="cost"
@@ -105,33 +133,37 @@ export const LlmSpendChart = memo(function LlmSpendChart({
             tick={CHART_TICK_STYLE}
             axisLine={false}
             tickLine={false}
-            width={58}
+            width={56}
           />
           <Tooltip content={renderLlmTooltip} />
-          <Area
-            yAxisId="tokens"
-            type="monotone"
-            dataKey="llm_tokens"
-            name="Total tokens"
-            stroke="#38bdf8"
-            strokeWidth={2}
-            fill={`url(#${tokGradId})`}
-            dot={singlePoint ? SINGLE_POINT_DOT : false}
-            activeDot={ACTIVE_POINT_DOT}
-            isAnimationActive={false}
-          />
-          <Area
-            yAxisId="cost"
-            type="monotone"
-            dataKey="llm_cost_usd"
-            name="Cost (USD)"
-            stroke="#a855f7"
-            strokeWidth={2}
-            fill="none"
-            dot={singlePoint ? SINGLE_POINT_DOT : false}
-            activeDot={ACTIVE_POINT_DOT}
-            isAnimationActive={false}
-          />
+          {!hiddenSeries?.has("llm_tokens") && (
+            <Area
+              yAxisId="tokens"
+              type="monotone"
+              dataKey="llm_tokens"
+              name="Total tokens"
+              stroke={CHART_COLORS.violet}
+              strokeWidth={2}
+              fill={`url(#${tokGradId})`}
+              dot={singlePoint ? SINGLE_POINT_DOT : false}
+              activeDot={ACTIVE_POINT_DOT}
+              isAnimationActive={false}
+            />
+          )}
+          {!hiddenSeries?.has("llm_cost_usd") && (
+            <Area
+              yAxisId="cost"
+              type="monotone"
+              dataKey="llm_cost_usd"
+              name="Cost (USD)"
+              stroke={CHART_COLORS.magenta}
+              strokeWidth={2}
+              fill={`url(#${costGradId})`}
+              dot={singlePoint ? SINGLE_POINT_DOT : false}
+              activeDot={ACTIVE_POINT_DOT}
+              isAnimationActive={false}
+            />
+          )}
         </AreaChart>
       </ResponsiveContainer>
     </div>

@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,POST /ingest (50+10),HTTPConnectionClosed('connection closed.'),3,2026-11-28T16:08:31Z,2026-11-28T16:08:33Z
+POST,POST /ingest (50+10),LocustBadStatusCode(code=500),6,2026-11-28T16:08:31Z,2026-11-28T16:08:35Z

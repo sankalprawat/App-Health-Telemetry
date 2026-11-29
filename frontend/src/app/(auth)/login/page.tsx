@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { Activity } from "lucide-react";
-import { api, setStoredToken } from "@/lib/api";
+import { Activity, ArrowLeft } from "lucide-react";
+import { Button, FormLabel, inputClassName, Panel } from "@/components/ui";
+import { api } from "@/services/api";
+import { setStoredToken } from "@/services/http";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -29,80 +31,94 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="mb-6 flex items-center gap-2.5">
-          <Activity className="h-5 w-5 text-emerald-500" />
-          <h1 className="text-lg font-semibold tracking-tight">
-            Sign in to AppHealthTele
-          </h1>
-        </div>
+    <main className="relative flex min-h-screen items-center justify-center bg-bg-canvas px-4">
+      <div
+        aria-hidden="true"
+        className="bg-telemetry-grid pointer-events-none fixed inset-0 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_75%)]"
+      />
+      <div className="relative w-full max-w-sm space-y-4">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary transition hover:text-text-primary"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to overview
+        </Link>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              htmlFor="login-email"
-              className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400"
-            >
-              Email
-            </label>
-            <input
-              id="login-email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="dev@company.com"
-              className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-950"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="login-password"
-              className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400"
-            >
-              Password
-            </label>
-            <input
-              id="login-password"
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-950"
-            />
+        <Panel className="p-6 shadow-xl">
+          <div className="mb-6 flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-primary/30 bg-[var(--nav-active-bg)] text-accent-primary">
+              <Activity className="h-4 w-4" />
+            </div>
+            <div>
+              <h1 className="text-base font-semibold tracking-tight text-text-primary">
+                Sign in
+              </h1>
+              <p className="text-[11px] text-text-secondary">
+                Access your AppHealthTele workspaces
+              </p>
+            </div>
           </div>
 
-          {error && (
-            <p
-              role="alert"
-              className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-500"
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <FormLabel htmlFor="login-email">Email</FormLabel>
+              <input
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="dev@company.com"
+                className={inputClassName}
+              />
+            </div>
+
+            <div>
+              <FormLabel htmlFor="login-password">Password</FormLabel>
+              <input
+                id="login-password"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className={inputClassName}
+              />
+            </div>
+
+            {error && (
+              <p
+                role="alert"
+                className="rounded-lg border border-[var(--status-crit-text)]/30 bg-[var(--status-crit-bg)] px-3 py-2 text-xs text-[var(--status-crit-text)]"
+              >
+                {error}
+              </p>
+            )}
+
+            <Button
+              type="submit"
+              variant="primary"
+              size="md"
+              disabled={loading}
+              className="w-full"
             >
-              {error}
-            </p>
-          )}
+              {loading ? "Signing in..." : "Sign in"}
+            </Button>
+          </form>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-emerald-600 py-2 text-sm font-medium text-white transition hover:bg-emerald-500 disabled:opacity-50"
-          >
-            {loading ? "Signing in..." : "Sign in"}
-          </button>
-        </form>
-
-        <p className="mt-5 text-center text-xs text-zinc-600 dark:text-zinc-400">
-          Need an account?{" "}
-          <Link
-            href="/signup"
-            className="font-medium text-emerald-500 hover:underline"
-          >
-            Sign up
-          </Link>
-        </p>
+          <p className="mt-5 text-center text-xs text-text-secondary">
+            Need an account?{" "}
+            <Link
+              href="/signup"
+              className="font-medium text-accent-primary hover:underline"
+            >
+              Create workspace
+            </Link>
+          </p>
+        </Panel>
       </div>
     </main>
   );

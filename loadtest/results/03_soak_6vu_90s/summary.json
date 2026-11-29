@@ -1,0 +1,155 @@
+{
+  "scenario": "03_soak_6vu_90s",
+  "elapsed_s": 91.09,
+  "exit_code": 1,
+  "locust": {
+    "aggregated": {
+      "type": "",
+      "name": "Aggregated",
+      "requests": 120,
+      "failures": 43,
+      "error_rate_pct": 35.83,
+      "rps": 1.37,
+      "avg_ms": 3969.2,
+      "min_ms": 5.0,
+      "p50_ms": 4900.0,
+      "p95_ms": 8800.0,
+      "p99_ms": 10000.0,
+      "max_ms": 15820.3
+    },
+    "endpoints": [
+      {
+        "type": "GET",
+        "name": "GET /incidents",
+        "requests": 25,
+        "failures": 7,
+        "error_rate_pct": 28.0,
+        "rps": 0.29,
+        "avg_ms": 2673.0,
+        "min_ms": 5.0,
+        "p50_ms": 84.0,
+        "p95_ms": 7500.0,
+        "p99_ms": 7500.0,
+        "max_ms": 7523.0
+      },
+      {
+        "type": "GET",
+        "name": "GET /metrics/llm",
+        "requests": 10,
+        "failures": 2,
+        "error_rate_pct": 20.0,
+        "rps": 0.11,
+        "avg_ms": 1758.3,
+        "min_ms": 23.2,
+        "p50_ms": 580.0,
+        "p95_ms": 7500.0,
+        "p99_ms": 7500.0,
+        "max_ms": 7539.4
+      },
+      {
+        "type": "GET",
+        "name": "GET /metrics/overview",
+        "requests": 55,
+        "failures": 24,
+        "error_rate_pct": 43.64,
+        "rps": 0.63,
+        "avg_ms": 3922.2,
+        "min_ms": 75.1,
+        "p50_ms": 3100.0,
+        "p95_ms": 9700.0,
+        "p99_ms": 16000.0,
+        "max_ms": 15820.3
+      },
+      {
+        "type": "GET",
+        "name": "GET /metrics/routes",
+        "requests": 19,
+        "failures": 8,
+        "error_rate_pct": 42.11,
+        "rps": 0.22,
+        "avg_ms": 7911.4,
+        "min_ms": 5688.4,
+        "p50_ms": 7900.0,
+        "p95_ms": 8900.0,
+        "p99_ms": 8900.0,
+        "max_ms": 8870.5
+      },
+      {
+        "type": "POST",
+        "name": "POST /ingest (50+10)",
+        "requests": 11,
+        "failures": 2,
+        "error_rate_pct": 18.18,
+        "rps": 0.13,
+        "avg_ms": 2350.6,
+        "min_ms": 87.0,
+        "p50_ms": 280.0,
+        "p95_ms": 7500.0,
+        "p99_ms": 7500.0,
+        "max_ms": 7517.0
+      }
+    ],
+    "failures": [
+      {
+        "method": "GET",
+        "name": "GET /metrics/llm",
+        "error": "LocustBadStatusCode(code=500)",
+        "occurrences": 2
+      },
+      {
+        "method": "POST",
+        "name": "POST /ingest (50+10)",
+        "error": "LocustBadStatusCode(code=500)",
+        "occurrences": 2
+      },
+      {
+        "method": "GET",
+        "name": "GET /metrics/overview",
+        "error": "LocustBadStatusCode(code=500)",
+        "occurrences": 24
+      },
+      {
+        "method": "GET",
+        "name": "GET /incidents",
+        "error": "LocustBadStatusCode(code=500)",
+        "occurrences": 7
+      },
+      {
+        "method": "GET",
+        "name": "GET /metrics/routes",
+        "error": "LocustBadStatusCode(code=500)",
+        "occurrences": 8
+      }
+    ],
+    "history_rows": 1029
+  },
+  "resources": {
+    "sample_count": 180,
+    "uvicorn_cpu_avg_pct": 117.2,
+    "uvicorn_cpu_peak_pct": 210.5,
+    "system_cpu_avg_pct": 11.2,
+    "system_cpu_peak_pct": 21.2,
+    "uvicorn_rss_start_mb": 93.99,
+    "uvicorn_rss_end_mb": 121.5,
+    "uvicorn_rss_peak_mb": 122.75,
+    "uvicorn_threads_peak": 16
+  },
+  "db_before": {
+    "db_size_mb": 6.676,
+    "row_counts": {
+      "http_events": 10500,
+      "llm_spans": 2500,
+      "incidents": 25,
+      "git_commits": 15
+    }
+  },
+  "db_after": {
+    "db_size_mb": 6.961,
+    "row_counts": {
+      "http_events": 10950,
+      "llm_spans": 2590,
+      "incidents": 27,
+      "git_commits": 15
+    }
+  }
+}

@@ -2,13 +2,226 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  color-scheme: light;
+
+  /* AppTele - Light (Sentry Web Vitals Light Aesthetic) */
+  --bg-canvas: #F7F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0EEF6;
+  --bg-terminal: #110D1B;
+  --bg-terminal-header: #1A132B;
+  --border-terminal: #33274D;
+  --border-subtle: #E4E0EE;
+  --border-strong: #CFC8E0;
+  --text-primary: #1F192E;
+  --text-secondary: #655C7A;
+  --text-muted: #8C83A3;
+  --accent-primary: #6C5FC7;
+  --accent-bright: #6C5FC7;
+  --accent-secondary: #E8458B;
+
+  /* Interactive & Semantic Tokens */
+  --nav-active-bg: rgba(108, 95, 199, 0.16);
+  --nav-active-text: #4C3DB5;
+  --banner-warn-bg: #FFF8EB;
+  --status-good-bg: rgba(34, 197, 94, 0.14);
+  --status-good-text: #16A34A;
+  --status-warn-bg: rgba(245, 158, 66, 0.15);
+  --status-warn-text: #D97706;
+  --status-crit-bg: rgba(232, 69, 139, 0.15);
+  --status-crit-text: #E11D48;
+
+  /* Shared Chart Series Palette */
+  --chart-violet: #6C5FC7;
+  --chart-indigo: #3C2273;
+  --chart-magenta: #E8458B;
+  --chart-amber: #F59E42;
+  --chart-emerald: #22C55E;
+
+  --panel-shadow: 0 1px 2px rgba(31, 25, 46, 0.04);
+
+  /* Backwards-compatible aliases */
+  --surface-canvas: var(--bg-canvas);
+  --surface-rail: var(--bg-surface);
+  --surface-panel: var(--bg-surface);
+  --surface-inset: var(--bg-subtle);
+  --surface-elevated: var(--bg-surface);
+  --surface-code: var(--bg-terminal);
+}
+
+html.theme-default {
+  color-scheme: dark;
+
+  /* AppTele - Default (Sentry Deep Plum-Obsidian Purple Theme) */
+  --bg-canvas: #151021;
+  --bg-surface: #1E172E;
+  --bg-subtle: #281F3D;
+  --bg-terminal: #110D1B;
+  --bg-terminal-header: #1A132B;
+  --border-terminal: #33274D;
+  --border-subtle: #33274D;
+  --border-strong: #564380;
+  --text-primary: #F6F5FA;
+  --text-secondary: #A69BBF;
+  --text-muted: #72668E;
+  --accent-primary: #7C5CFF;
+  --accent-bright: #C4B5FD;
+  --accent-secondary: #E8458B;
+
+  /* Interactive & Semantic Tokens */
+  --nav-active-bg: rgba(124, 92, 255, 0.24);
+  --nav-active-text: #FFFFFF;
+  --banner-warn-bg: #2A2033;
+  --status-good-bg: rgba(34, 197, 94, 0.14);
+  --status-good-text: #4ADE80;
+  --status-warn-bg: rgba(245, 158, 66, 0.15);
+  --status-warn-text: #FBBF24;
+  --status-crit-bg: rgba(232, 69, 139, 0.15);
+  --status-crit-text: #FB7185;
+
+  --panel-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+
+  /* Backwards-compatible aliases */
+  --surface-canvas: var(--bg-canvas);
+  --surface-rail: var(--bg-surface);
+  --surface-panel: var(--bg-surface);
+  --surface-inset: var(--bg-subtle);
+  --surface-elevated: var(--bg-surface);
+  --surface-code: var(--bg-terminal);
+}
+
+html.theme-hc-dark {
+  color-scheme: dark;
+
+  /* AppTele - Dark (High-Contrast Carbon Dark Mode) */
+  --bg-canvas: #09090B;
+  --bg-surface: #121216;
+  --bg-subtle: #1C1C22;
+  --bg-terminal: #050507;
+  --bg-terminal-header: #0E0E12;
+  --border-terminal: #27272F;
+  --border-subtle: #27272F;
+  --border-strong: #3F3F4B;
+  --text-primary: #FAFAFA;
+  --text-secondary: #B4B4C0;
+  --text-muted: #828292;
+  --accent-primary: #2563EB;
+  --accent-bright: #60A5FA;
+  --accent-secondary: #F43F5E;
+
+  /* Interactive & Semantic Tokens */
+  --nav-active-bg: rgba(59, 130, 246, 0.24);
+  --nav-active-text: #FFFFFF;
+  --banner-warn-bg: #1E1A12;
+  --status-good-bg: rgba(34, 197, 94, 0.18);
+  --status-good-text: #4ADE80;
+  --status-warn-bg: rgba(245, 158, 66, 0.20);
+  --status-warn-text: #FBBF24;
+  --status-crit-bg: rgba(244, 63, 94, 0.22);
+  --status-crit-text: #FB7185;
+
+  --panel-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+
+  /* Backwards-compatible aliases */
+  --surface-canvas: var(--bg-canvas);
+  --surface-rail: var(--bg-surface);
+  --surface-panel: var(--bg-surface);
+  --surface-inset: var(--bg-subtle);
+  --surface-elevated: var(--bg-surface);
+  --surface-code: var(--bg-terminal);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Primary Semantic Tokens */
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-terminal: var(--bg-terminal);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+
+  /* Legacy Utility Aliases */
+  --color-canvas: var(--surface-canvas);
+  --color-rail: var(--surface-rail);
+  --color-panel: var(--surface-panel);
+  --color-inset: var(--surface-inset);
+  --color-elevated: var(--surface-elevated);
+  --color-code: var(--surface-code);
+}
+
 @layer base {
   html {
-    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    font-size: 16px;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 
   :focus-visible {
-    outline: 2px solid rgb(16 185 129);
+    outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
   }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
+  }
+}
+
+.bg-telemetry-grid {
+  background-image: radial-gradient(
+    rgba(108, 95, 199, 0.16) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+html.theme-default .bg-telemetry-grid {
+  background-image: radial-gradient(
+    rgba(124, 92, 255, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+html.theme-hc-dark .bg-telemetry-grid {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
 }

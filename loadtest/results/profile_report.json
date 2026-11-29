@@ -1,0 +1,236 @@
+{
+  "concurrent_load_summary": {
+    "GET /metrics/overview": {
+      "count": 11,
+      "avg_ms": 3282.45,
+      "p50_ms": 485.911,
+      "p95_ms": 7901.532,
+      "statuses": {
+        "200": 5,
+        "500": 5,
+        "0": 1
+      }
+    },
+    "GET /metrics/routes": {
+      "count": 8,
+      "avg_ms": 9630.29,
+      "p50_ms": 8189.549,
+      "p95_ms": 16139.494,
+      "statuses": {
+        "200": 6,
+        "500": 2
+      }
+    },
+    "GET /metrics/llm": {
+      "count": 8,
+      "avg_ms": 614.73,
+      "p50_ms": 110.035,
+      "p95_ms": 3774.068,
+      "statuses": {
+        "200": 8
+      }
+    },
+    "GET /incidents": {
+      "count": 3,
+      "avg_ms": 27.3,
+      "p50_ms": 20.921,
+      "p95_ms": 41.329,
+      "statuses": {
+        "200": 3
+      }
+    },
+    "POST /ingest": {
+      "count": 2,
+      "avg_ms": 98.55,
+      "p50_ms": 40.119,
+      "p95_ms": 156.988,
+      "statuses": {
+        "202": 2
+      }
+    }
+  },
+  "top_sql_queries": [
+    {
+      "query": "SELECT anon_1.method, anon_1.route, count(llm_spans.id) AS count_1, coalesce(sum(llm_spans.estimated_cost_usd), ?) AS coalesce_1 FROM (SELECT DISTINCT http_events.method AS method,",
+      "calls": 6,
+      "total_ms": 46891.43,
+      "avg_ms": 7815.24,
+      "p95_ms": 9349.225,
+      "max_ms": 9349.23
+    },
+    {
+      "query": "SELECT users.id, users.email, users.password_hash, users.full_name, users.created_at FROM users WHERE users.id = ?",
+      "calls": 26,
+      "total_ms": 18731.29,
+      "avg_ms": 720.43,
+      "p95_ms": 6600.87,
+      "max_ms": 6605.62
+    },
+    {
+      "query": "SELECT http_events.method, http_events.route, http_events.status_code, http_events.latency_ms FROM http_events WHERE http_events.project_id = ? AND http_events.timestamp >= ?",
+      "calls": 6,
+      "total_ms": 491.67,
+      "avg_ms": 81.95,
+      "p95_ms": 150.567,
+      "max_ms": 150.57
+    },
+    {
+      "query": "SELECT http_events.timestamp, http_events.status_code, http_events.latency_ms FROM http_events WHERE http_events.project_id = ? AND http_events.timestamp >= ? ORDER BY http_events.",
+      "calls": 7,
+      "total_ms": 461.39,
+      "avg_ms": 65.91,
+      "p95_ms": 132.671,
+      "max_ms": 132.67
+    },
+    {
+      "query": "SELECT llm_spans.timestamp, llm_spans.gen_ai_usage_input_tokens, llm_spans.gen_ai_usage_output_tokens, llm_spans.estimated_cost_usd FROM llm_spans WHERE llm_spans.project_id = ? AN",
+      "calls": 14,
+      "total_ms": 433.37,
+      "avg_ms": 30.96,
+      "p95_ms": 69.585,
+      "max_ms": 93.13
+    },
+    {
+      "query": "UPDATE projects SET last_viewed_at=? WHERE projects.id = ?",
+      "calls": 9,
+      "total_ms": 304.5,
+      "avg_ms": 33.83,
+      "p95_ms": 157.079,
+      "max_ms": 157.08
+    },
+    {
+      "query": "SELECT projects.id, projects.owner_id, projects.name, projects.slug, projects.is_demo, projects.github_repo, projects.github_branch, projects.github_pat_encrypted, projects.github_",
+      "calls": 26,
+      "total_ms": 135.25,
+      "avg_ms": 5.2,
+      "p95_ms": 20.851,
+      "max_ms": 74.77
+    },
+    {
+      "query": "SELECT count(incidents.id) AS count_1 FROM incidents WHERE incidents.project_id = ? AND incidents.status = ?",
+      "calls": 5,
+      "total_ms": 134.61,
+      "avg_ms": 26.92,
+      "p95_ms": 53.454,
+      "max_ms": 53.45
+    },
+    {
+      "query": "SELECT llm_spans.gen_ai_provider_name, llm_spans.gen_ai_request_model, count(llm_spans.id) AS count_1, coalesce(sum(CASE WHEN (llm_spans.status != ?) THEN ? ELSE ? END), ?) AS coal",
+      "calls": 8,
+      "total_ms": 70.88,
+      "avg_ms": 8.86,
+      "p95_ms": 24.925,
+      "max_ms": 24.93
+    },
+    {
+      "query": "SELECT llm_spans.id, llm_spans.project_id, llm_spans.request_id, llm_spans.span_id, llm_spans.gen_ai_provider_name, llm_spans.gen_ai_request_model, llm_spans.gen_ai_usage_input_tok",
+      "calls": 8,
+      "total_ms": 51.08,
+      "avg_ms": 6.39,
+      "p95_ms": 29.08,
+      "max_ms": 29.08
+    },
+    {
+      "query": "SELECT http_events.request_id, http_events.route FROM http_events WHERE http_events.project_id = ? AND http_events.request_id IN (?...)",
+      "calls": 8,
+      "total_ms": 22.85,
+      "avg_ms": 2.86,
+      "p95_ms": 6.613,
+      "max_ms": 6.61
+    },
+    {
+      "query": "SELECT incidents.id, incidents.project_id, incidents.fingerprint, incidents.title, incidents.error_type, incidents.route, incidents.sample_stack_trace, incidents.status, incidents.",
+      "calls": 3,
+      "total_ms": 9.51,
+      "avg_ms": 3.17,
+      "p95_ms": 5.754,
+      "max_ms": 5.75
+    },
+    {
+      "query": "INSERT INTO incidents (id, project_id, fingerprint, title, error_type, route, sample_stack_trace, status, occurrence_count, first_seen_at, last_seen_at) VALUES (...) ON CONFLICT (p",
+      "calls": 2,
+      "total_ms": 6.13,
+      "avg_ms": 3.06,
+      "p95_ms": 4.356,
+      "max_ms": 4.36
+    },
+    {
+      "query": "INSERT INTO http_events (id, project_id, request_id, incident_id, method, route, status_code, latency_ms, error_message, stack_trace, timestamp) VALUES (...)",
+      "calls": 2,
+      "total_ms": 5.14,
+      "avg_ms": 2.57,
+      "p95_ms": 3.124,
+      "max_ms": 3.12
+    },
+    {
+      "query": "SELECT api_keys.id, api_keys.project_id, api_keys.name, api_keys.key_prefix, api_keys.key_hash, api_keys.last_used_at, api_keys.revoked_at, api_keys.created_at, projects.id AS id_1",
+      "calls": 2,
+      "total_ms": 2.64,
+      "avg_ms": 1.32,
+      "p95_ms": 1.666,
+      "max_ms": 1.67
+    },
+    {
+      "query": "INSERT INTO llm_spans (id, project_id, request_id, span_id, gen_ai_provider_name, gen_ai_request_model, gen_ai_usage_input_tokens, gen_ai_usage_output_tokens, gen_ai_client_operati",
+      "calls": 2,
+      "total_ms": 1.51,
+      "avg_ms": 0.75,
+      "p95_ms": 0.815,
+      "max_ms": 0.81
+    },
+    {
+      "query": "UPDATE api_keys SET last_used_at=? WHERE api_keys.id = ?",
+      "calls": 2,
+      "total_ms": 0.83,
+      "avg_ms": 0.42,
+      "p95_ms": 0.446,
+      "max_ms": 0.45
+    },
+    {
+      "query": "SELECT 1",
+      "calls": 1,
+      "total_ms": 0.44,
+      "avg_ms": 0.44,
+      "p95_ms": 0.443,
+      "max_ms": 0.44
+    }
+  ],
+  "explain_query_plans": {
+    "overview_http_scan": [
+      "SEARCH http_events USING INDEX ix_http_events_project_ts (project_id=? AND timestamp>?)"
+    ],
+    "routes_distinct_llm_join": [
+      "CO-ROUTINE anon",
+      "SEARCH http_events USING INDEX ix_http_events_project_ts (project_id=? AND timestamp>?)",
+      "USE TEMP B-TREE FOR DISTINCT",
+      "SCAN anon",
+      "SEARCH llm_spans USING INDEX ix_llm_spans_project_ts (project_id=? AND timestamp>?)",
+      "USE TEMP B-TREE FOR GROUP BY"
+    ],
+    "incidents_list_by_status_order": [
+      "SEARCH incidents USING INDEX ix_incidents_project_id (project_id=?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "retention_expired_http_scan": [
+      "SCAN http_events"
+    ],
+    "retention_expired_llm_scan": [
+      "SCAN llm_spans"
+    ],
+    "github_poller_active_projects": [
+      "SCAN projects"
+    ]
+  },
+  "data_volume_scaling": [
+    {
+      "dataset": "~10k_rows",
+      "overview_avg_ms": 94.0,
+      "routes_avg_ms": 8305.5
+    },
+    {
+      "dataset": "~25k_rows",
+      "overview_avg_ms": 147.5,
+      "routes_avg_ms": 20356.0
+    }
+  ]
+}

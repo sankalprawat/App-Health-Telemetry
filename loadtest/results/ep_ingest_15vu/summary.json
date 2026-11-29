@@ -1,0 +1,81 @@
+{
+  "scenario": "ep_ingest_15vu",
+  "elapsed_s": 13.12,
+  "exit_code": 1,
+  "locust": {
+    "aggregated": {
+      "type": "",
+      "name": "Aggregated",
+      "requests": 391,
+      "failures": 9,
+      "error_rate_pct": 2.3,
+      "rps": 35.37,
+      "avg_ms": 359.5,
+      "min_ms": 1.7,
+      "p50_ms": 30.0,
+      "p95_ms": 2200.0,
+      "p99_ms": 6200.0,
+      "max_ms": 6243.0
+    },
+    "endpoints": [
+      {
+        "type": "POST",
+        "name": "POST /ingest (50+10)",
+        "requests": 391,
+        "failures": 9,
+        "error_rate_pct": 2.3,
+        "rps": 35.37,
+        "avg_ms": 359.5,
+        "min_ms": 1.7,
+        "p50_ms": 30.0,
+        "p95_ms": 2200.0,
+        "p99_ms": 6200.0,
+        "max_ms": 6243.0
+      }
+    ],
+    "failures": [
+      {
+        "method": "POST",
+        "name": "POST /ingest (50+10)",
+        "error": "HTTPConnectionClosed('connection closed.')",
+        "occurrences": 3
+      },
+      {
+        "method": "POST",
+        "name": "POST /ingest (50+10)",
+        "error": "LocustBadStatusCode(code=500)",
+        "occurrences": 6
+      }
+    ],
+    "history_rows": 47
+  },
+  "resources": {
+    "sample_count": 26,
+    "uvicorn_cpu_avg_pct": 69.0,
+    "uvicorn_cpu_peak_pct": 148.2,
+    "system_cpu_avg_pct": 14.8,
+    "system_cpu_peak_pct": 30.1,
+    "uvicorn_rss_start_mb": 93.84,
+    "uvicorn_rss_end_mb": 115.96,
+    "uvicorn_rss_peak_mb": 116.37,
+    "uvicorn_threads_peak": 25
+  },
+  "db_before": {
+    "db_size_mb": 6.676,
+    "row_counts": {
+      "http_events": 10500,
+      "llm_spans": 2500,
+      "incidents": 25,
+      "git_commits": 15
+    }
+  },
+  "db_after": {
+    "db_size_mb": 19.031,
+    "row_counts": {
+      "http_events": 30400,
+      "llm_spans": 6480,
+      "incidents": 27,
+      "git_commits": 15
+    }
+  }
+}

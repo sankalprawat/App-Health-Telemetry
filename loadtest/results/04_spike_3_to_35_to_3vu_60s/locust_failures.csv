@@ -1,0 +1,6 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /metrics/llm,LocustBadStatusCode(code=500),5,2026-11-28T16:16:12Z,2026-11-28T16:16:21Z
+POST,POST /ingest (50+10),LocustBadStatusCode(code=500),5,2026-11-28T16:16:02Z,2026-11-28T16:16:21Z
+GET,GET /metrics/overview,LocustBadStatusCode(code=500),18,2026-11-28T16:15:54Z,2026-11-28T16:16:40Z
+GET,GET /incidents,LocustBadStatusCode(code=500),1,2026-11-28T16:16:19Z,2026-11-28T16:16:19Z
+GET,GET /metrics/routes,LocustBadStatusCode(code=500),4,2026-11-28T16:16:19Z,2026-11-28T16:16:30Z

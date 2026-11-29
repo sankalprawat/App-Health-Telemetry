@@ -7,7 +7,7 @@ import type {
 } from "./types.js";
 
 function resolveIngestUrl(endpoint?: string): string {
-  const base = (endpoint ?? "http://localhost:8000").replace(/\/+$/, "");
+  const base = (endpoint ?? "http://localhost:8100").replace(/\/+$/, "");
   if (base.endsWith("/api/v1/ingest")) {
     return base;
   }

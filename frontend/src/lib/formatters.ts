@@ -1,4 +1,4 @@
-import type { TimeWindow } from "@/lib/api";
+import type { TimeWindow } from "@/services/types";
 
 const numberFormatter = new Intl.NumberFormat("en-US");
 const compactNumberFormatter = new Intl.NumberFormat("en-US", {
@@ -44,12 +44,6 @@ export function formatUsd(usd: number): string {
 
 export function formatPercent(pct: number): string {
   return `${pct.toFixed(2)}%`;
-}
-
-export function formatShortTime(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return shortTimeFormatter.format(date);
 }
 
 export function formatBucketTime(iso: string, window: TimeWindow): string {

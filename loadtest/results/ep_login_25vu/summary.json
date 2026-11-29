@@ -1,0 +1,68 @@
+{
+  "scenario": "ep_login_25vu",
+  "elapsed_s": 13.25,
+  "exit_code": 0,
+  "locust": {
+    "aggregated": {
+      "type": "",
+      "name": "Aggregated",
+      "requests": 541,
+      "failures": 0,
+      "error_rate_pct": 0.0,
+      "rps": 49.13,
+      "avg_ms": 498.2,
+      "min_ms": 245.3,
+      "p50_ms": 500.0,
+      "p95_ms": 600.0,
+      "p99_ms": 750.0,
+      "max_ms": 802.6
+    },
+    "endpoints": [
+      {
+        "type": "POST",
+        "name": "POST /auth/login",
+        "requests": 541,
+        "failures": 0,
+        "error_rate_pct": 0.0,
+        "rps": 49.13,
+        "avg_ms": 498.2,
+        "min_ms": 245.3,
+        "p50_ms": 500.0,
+        "p95_ms": 600.0,
+        "p99_ms": 750.0,
+        "max_ms": 802.6
+      }
+    ],
+    "failures": [],
+    "history_rows": 47
+  },
+  "resources": {
+    "sample_count": 26,
+    "uvicorn_cpu_avg_pct": 982.5,
+    "uvicorn_cpu_peak_pct": 1218.9,
+    "system_cpu_avg_pct": 85.5,
+    "system_cpu_peak_pct": 100.0,
+    "uvicorn_rss_start_mb": 110.11,
+    "uvicorn_rss_end_mb": 112.2,
+    "uvicorn_rss_peak_mb": 112.31,
+    "uvicorn_threads_peak": 40
+  },
+  "db_before": {
+    "db_size_mb": 6.676,
+    "row_counts": {
+      "http_events": 10500,
+      "llm_spans": 2500,
+      "incidents": 25,
+      "git_commits": 15
+    }
+  },
+  "db_after": {
+    "db_size_mb": 6.676,
+    "row_counts": {
+      "http_events": 10500,
+      "llm_spans": 2500,
+      "incidents": 25,
+      "git_commits": 15
+    }
+  }
+}

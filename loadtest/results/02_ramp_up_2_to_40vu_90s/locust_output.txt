@@ -1,0 +1,59 @@
+EXIT=1
+--- STDOUT ---
+
+--- STDERR ---
+[2026-11-28 21:42:35,291] Sankalp/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-28 21:42:35,294] Sankalp/INFO/locust.runners: Shape test starting.
+[2026-11-28 21:42:35,295] Sankalp/INFO/locust.runners: Shape worker starting
+[2026-11-28 21:42:35,295] Sankalp/INFO/locust.runners: Shape test updating to 2 users at 2.00 spawn rate
+[2026-11-28 21:42:35,295] Sankalp/INFO/locust.runners: Ramping to 2 users at a rate of 2.00 per second
+[2026-11-28 21:42:35,295] Sankalp/INFO/locust.runners: All users spawned: {"MixedWorkloadUser": 2} (2 total users)
+[2026-11-28 21:42:50,457] Sankalp/INFO/locust.runners: Shape test updating to 5 users at 5.00 spawn rate
+[2026-11-28 21:42:50,458] Sankalp/INFO/locust.runners: Ramping to 5 users at a rate of 5.00 per second
+[2026-11-28 21:42:50,458] Sankalp/INFO/locust.runners: All users spawned: {"MixedWorkloadUser": 5} (5 total users)
+[2026-11-28 21:43:05,602] Sankalp/INFO/locust.runners: Shape test updating to 10 users at 5.00 spawn rate
+[2026-11-28 21:43:05,603] Sankalp/INFO/locust.runners: Ramping to 10 users at a rate of 5.00 per second
+[2026-11-28 21:43:05,603] Sankalp/INFO/locust.runners: All users spawned: {"MixedWorkloadUser": 10} (10 total users)
+[2026-11-28 21:43:20,763] Sankalp/INFO/locust.runners: Shape test updating to 15 users at 5.00 spawn rate
+[2026-11-28 21:43:20,763] Sankalp/INFO/locust.runners: Ramping to 15 users at a rate of 5.00 per second
+[2026-11-28 21:43:20,764] Sankalp/INFO/locust.runners: All users spawned: {"MixedWorkloadUser": 15} (15 total users)
+[2026-11-28 21:43:35,884] Sankalp/INFO/locust.runners: Shape test updating to 25 users at 10.00 spawn rate
+[2026-11-28 21:43:35,884] Sankalp/INFO/locust.runners: Ramping to 25 users at a rate of 10.00 per second
+[2026-11-28 21:43:35,884] Sankalp/INFO/locust.runners: All users spawned: {"MixedWorkloadUser": 25} (25 total users)
+[2026-11-28 21:43:51,012] Sankalp/INFO/locust.runners: Shape test updating to 40 users at 15.00 spawn rate
+[2026-11-28 21:43:51,013] Sankalp/INFO/locust.runners: Ramping to 40 users at a rate of 15.00 per second
+[2026-11-28 21:43:51,014] Sankalp/INFO/locust.runners: All users spawned: {"MixedWorkloadUser": 40} (40 total users)
+[2026-11-28 21:44:06,176] Sankalp/INFO/locust.runners: Shape test stopping
+[2026-11-28 21:44:06,409] Sankalp/INFO/locust.main: Shape test completed, shutting down
+[2026-11-28 21:44:06,410] Sankalp/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /incidents                                                                    16    3(18.75%) |   5043       5   12774   4600 |    0.18        0.03
+GET      GET /metrics/llm                                                                  17    9(52.94%) |   9512      24   19689  12000 |    0.19        0.10
+GET      GET /metrics/overview                                                             48   35(72.92%) |   9464     112   21515   7900 |    0.53        0.39
+GET      GET /metrics/routes                                                               23    7(30.43%) |   9680    5722   14551   8500 |    0.26        0.08
+POST     POST /ingest (50+10)                                                              10    6(60.00%) |  11496     274   21458  11000 |    0.11        0.07
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       114   60(52.63%) |   9072       5   21515   8300 |    1.27        0.67
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /incidents                                                                       4600   6400   9500   9500  13000  13000  13000  13000  13000  13000  13000     16
+GET      GET /metrics/llm                                                                    12000  14000  14000  15000  17000  20000  20000  20000  20000  20000  20000     17
+GET      GET /metrics/overview                                                                7900  12000  14000  14000  19000  20000  22000  22000  22000  22000  22000     48
+GET      GET /metrics/routes                                                                  8500  11000  13000  14000  14000  14000  15000  15000  15000  15000  15000     23
+POST     POST /ingest (50+10)                                                                11000  14000  14000  19000  21000  21000  21000  21000  21000  21000  21000     10
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           8300  12000  14000  14000  17000  20000  20000  21000  22000  22000  22000    114
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+35                 GET GET /metrics/overview: LocustBadStatusCode(code=500)                                            
+6                  POST POST /ingest (50+10): LocustBadStatusCode(code=500)                                            
+9                  GET GET /metrics/llm: LocustBadStatusCode(code=500)                                                 
+7                  GET GET /metrics/routes: LocustBadStatusCode(code=500)                                              
+3                  GET GET /incidents: LocustBadStatusCode(code=500)                                                   
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

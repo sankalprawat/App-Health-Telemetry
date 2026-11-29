@@ -27,16 +27,16 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://apphealth:apphealth_dev_password@db:5432/apphealthtele}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:-}
       ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3100}
       ALLOW_PRIVATE_AI_BASE_URLS: ${ALLOW_PRIVATE_AI_BASE_URLS:-false}
       ALLOWED_AI_BASE_HOSTS: ${ALLOWED_AI_BASE_HOSTS:-}
     ports:
-      - "8000:8000"
+      - "8100:8100"
     depends_on:
       db:
         condition: service_healthy
     command: >
-      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8100"
     restart: unless-stopped
 
   frontend:
@@ -44,12 +44,12 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8100}
     container_name: apphealthtele-frontend
     environment:
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8100}
     ports:
-      - "3000:3000"
+      - "3100:3100"
     depends_on:
       - backend
     restart: unless-stopped

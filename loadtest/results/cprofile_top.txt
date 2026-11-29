@@ -1,0 +1,109 @@
+=== TOP 45 BY CUMULATIVE TIME ===
+         1274070 function calls (1249565 primitive calls) in 33.286 seconds
+
+   Ordered by: cumulative time
+   List reduced from 3628 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+3393/2879    0.008    0.000  124.874    0.043 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py:87(_run)
+      653    0.002    0.000  108.519    0.166 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py:420(run_asgi)
+      655    0.001    0.000  107.946    0.165 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py:28(__call__)
+      655    0.001    0.000  107.664    0.164 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\applications.py:1205(__call__)
+      655    0.001    0.000  107.605    0.164 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\starlette\applications.py:92(__call__)
+      655    0.001    0.000  107.553    0.164 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\starlette\middleware\errors.py:149(__call__)
+      655    0.001    0.000  100.975    0.154 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:149(__call__)
+3393/2879    0.785    0.000   71.481    0.025 {method 'run' of '_contextvars.Context' objects}
+      655    0.001    0.000   45.565    0.070 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\_body_limit.py:78(__call__)
+      655    0.001    0.000   45.113    0.069 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\starlette\middleware\cors.py:77(__call__)
+  2166/62    0.183    0.000   33.233    0.536 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:1981(_run_once)
+ 2165/358    0.006    0.000   33.047    0.092 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py:444(select)
+      2/1    0.000    0.000   32.772   32.772 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\uvicorn\server.py:85(run)
+      2/1    0.000    0.000   32.772   32.772 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:160(run)
+      3/1    0.000    0.000   32.748   32.748 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:86(run)
+      7/3    0.000    0.000   32.746   10.915 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:689(run_until_complete)
+      7/3    0.000    0.000   32.746   10.915 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:678(run_forever)
+        2    0.000    0.000   32.609   16.304 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:61(__exit__)
+        2    0.000    0.000   32.609   16.304 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:64(close)
+      820    0.002    0.000   11.408    0.014 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py:177(greenlet_spawn)
+  324/122    0.001    0.000   11.195    0.092 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py:93(_go)
+     11/7    0.000    0.000   11.160    1.594 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py:2141(commit)
+     22/7    0.000    0.000   11.159    1.594 <sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:1(commit)
+       11    0.000    0.000   11.159    1.014 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:2611(commit)
+       11    0.000    0.000   11.159    1.014 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:2728(_do_commit)
+     22/7    0.000    0.000   11.159    1.594 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py:1405(commit)
+        7    0.000    0.000   11.159    1.594 {method 'throw' of 'greenlet.greenlet' objects}
+       11    0.000    0.000   11.157    1.014 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py:2703(_connection_commit_impl)
+      653    0.001    0.000    1.670    0.003 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\starlette\middleware\cors.py:147(simple_response)
+      655    0.001    0.000    1.255    0.002 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\app\core\middleware.py:49(__call__)
+      653    0.001    0.000    0.979    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\app\core\middleware.py:228(__call__)
+      653    0.001    0.000    0.839    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py:47(__call__)
+ 1302/651    0.004    0.000    0.825    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\starlette\_exception_handler.py:31(wrapped_app)
+      653    0.008    0.000    0.795    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:15(__call__)
+      653    0.001    0.000    0.600    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\starlette\routing.py:679(__call__)
+      653    0.001    0.000    0.598    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\routing.py:2908(app)
+ 1282/651    0.003    0.000    0.593    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\routing.py:1913(handle)
+ 1282/651    0.002    0.000    0.591    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\routing.py:3009(handle)
+ 1282/651    0.003    0.000    0.587    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\routing.py:1918(_handle_selected)
+      651    0.002    0.000    0.557    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\routing.py:1359(handle)
+      620    0.002    0.000    0.461    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\routing.py:438(app)
+      651    0.002    0.000    0.446    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\routing.py:151(app)
+      383    0.001    0.000    0.443    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\routing.py:372(run_endpoint_function)
+ 2167/359    0.123    0.000    0.359    0.001 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py:762(_poll)
+      653    0.001    0.000    0.358    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\routing.py:154(app)
+
+
+
+=== TOP 45 BY SELF (TOTTIME) ===
+         1274070 function calls (1249565 primitive calls) in 33.286 seconds
+
+   Ordered by: internal time
+   List reduced from 3628 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+ 3041/581   30.629    0.010    0.349    0.001 {built-in method _overlapped.GetQueuedCompletionStatus}
+3393/2879    0.785    0.000   71.481    0.025 {method 'run' of '_contextvars.Context' objects}
+  2166/62    0.183    0.000   33.233    0.536 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:1981(_run_once)
+  242/218    0.160    0.001    0.172    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\orm\loading.py:216(chunks)
+        2    0.148    0.074    0.148    0.074 {method 'load_verify_locations' of '_ssl._SSLContext' objects}
+ 2167/359    0.123    0.000    0.359    0.001 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py:762(_poll)
+       51    0.065    0.001    0.070    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\engine\result.py:970(all)
+    82560    0.064    0.000    0.205    0.000 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\app\services\metrics_service.py:63(_bucket_timestamp)
+  477/473    0.051    0.000    0.051    0.000 {built-in method nt.stat}
+       83    0.041    0.000    0.188    0.002 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\app\services\metrics_service.py:71(get_overview_metrics)
+       54    0.037    0.001    0.057    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\app\services\metrics_service.py:187(get_route_metrics)
+    82591    0.036    0.000    0.036    0.000 {built-in method fromtimestamp}
+    82589    0.033    0.000    0.033    0.000 {method 'timestamp' of 'datetime.datetime' objects}
+     1104    0.026    0.000    0.026    0.000 {built-in method builtins.sorted}
+    55/52    0.026    0.000    0.025    0.000 {built-in method _io.open_code}
+      136    0.025    0.000    0.105    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\app\services\metrics_service.py:273(get_llm_metrics)
+  651/517    0.023    0.000    0.063    0.000 {method 'send' of '_socket.socket' objects}
+  650/516    0.023    0.000    0.141    0.000 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py:819(_write_to_self)
+   188941    0.022    0.000    0.022    0.000 {method 'append' of 'list' objects}
+    83090    0.020    0.000    0.036    0.000 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\app\services\clustering.py:50(as_utc)
+     1002    0.018    0.000    0.018    0.000 {built-in method builtins.compile}
+    82960    0.016    0.000    0.016    0.000 {method 'replace' of 'datetime.datetime' objects}
+  650/516    0.011    0.000    0.173    0.000 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:876(call_soon_threadsafe)
+   650/65    0.009    0.000    0.003    0.000 {method 'get' of '_queue.SimpleQueue' objects}
+  1215/11    0.009    0.000    0.004    0.000 {method 'switch' of 'greenlet.greenlet' objects}
+54841/54173    0.009    0.000    0.011    0.000 {built-in method builtins.isinstance}
+2517/2297    0.008    0.000    0.015    0.000 {built-in method builtins.next}
+      498    0.008    0.000    0.054    0.000 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\traceback.py:522(format_frame_summary)
+       54    0.008    0.000    0.065    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\app\api\v1\metrics.py:30(read_route_metrics)
+3393/2879    0.008    0.000  124.874    0.043 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py:87(_run)
+      653    0.008    0.000    0.795    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:15(__call__)
+     1744    0.007    0.000    0.021    0.000 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py:323(expect)
+      631    0.007    0.000    0.008    0.000 {method 'WSARecv' of '_overlapped.Overlapped' objects}
+      134    0.007    0.000    0.012    0.000 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\sql\cache_key.py:209(_generate_cache_key)
+     2494    0.006    0.000    0.007    0.000 {method 'sub' of 're.Pattern' objects}
+ 2165/358    0.006    0.000   33.047    0.092 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py:444(select)
+  121/109    0.006    0.000    0.178    0.002 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\sqlalchemy\orm\loading.py:82(instances)
+       33    0.006    0.000    0.006    0.000 {method 'readlines' of '_io._IOBase' objects}
+      136    0.006    0.000    0.124    0.001 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\app\api\v1\metrics.py:40(read_llm_metrics)
+     3092    0.006    0.000    0.011    0.000 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:852(_call_soon)
+    22563    0.006    0.000    0.006    0.000 {method 'get' of 'dict' objects}
+  567/267    0.005    0.000    0.043    0.000 C:\Users\sanka\OneDrive\Desktop\AppHealthTele\backend\.venv\Lib\site-packages\fastapi\dependencies\utils.py:671(solve_dependencies)
+     3547    0.005    0.000    0.006    0.000 C:\Users\sanka\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py:36(__init__)
+14515/14257    0.004    0.000    0.007    0.000 {built-in method builtins.getattr}
+    84/26    0.004    0.000    0.069    0.003 {built-in method builtins.exec}
+
+

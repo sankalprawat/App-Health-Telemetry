@@ -61,7 +61,7 @@ class Settings(BaseSettings):
 
     ENCRYPTION_KEY: str = ""
 
-    CORS_ORIGINS: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
+    CORS_ORIGINS: Annotated[list[str], NoDecode] = ["http://localhost:3100"]
     CORS_ALLOW_CREDENTIALS: bool = False
 
     ALLOW_PRIVATE_AI_BASE_URLS: bool = False

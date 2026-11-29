@@ -1,23 +1,33 @@
 "use client";
 
 import { formatDateTime } from "@/lib/formatters";
+import type { DeployMarker } from "@/services/types";
 
-export interface DeployMarker {
-  timestamp: string;
-  label: string;
-}
+export type { DeployMarker };
 
-export const CHART_GRID_STROKE = "rgba(113,113,122,0.2)";
-export const CHART_TICK_STYLE = { fontSize: 11, fill: "#71717a" };
-export const CHART_MARGIN_DEFAULT = { top: 10, right: 16, left: 0, bottom: 0 };
+export const CHART_GRID_STROKE = "var(--border-subtle)";
+export const CHART_TICK_STYLE = {
+  fontSize: 10.5,
+  fill: "var(--text-muted)",
+  fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace",
+};
+export const CHART_MARGIN_DEFAULT = { top: 10, right: 12, left: 0, bottom: 0 };
 export const CHART_MARGIN_WITH_MARKERS = {
   top: 26,
-  right: 24,
+  right: 18,
   left: 0,
   bottom: 0,
 };
 export const SINGLE_POINT_DOT = { r: 4 };
-export const ACTIVE_POINT_DOT = { r: 4 };
+export const ACTIVE_POINT_DOT = { r: 4, strokeWidth: 0 };
+
+export const CHART_COLORS = {
+  violet: "#6C5FC7",
+  indigo: "#3C2273",
+  magenta: "#E8458B",
+  amber: "#F59E42",
+  emerald: "#22C55E",
+} as const;
 
 export interface TooltipPayloadEntry {
   name?: string | number;
@@ -46,11 +56,11 @@ export function TelemetryTooltip({
   const labelStr = label !== undefined && label !== null ? String(label) : "";
 
   return (
-    <div className="rounded-lg border border-zinc-200 bg-white/95 px-3 py-2 text-xs shadow-lg backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
-      <p className="mb-1.5 font-mono text-[11px] font-medium tabular-nums text-zinc-600 dark:text-zinc-400">
+    <div className="min-w-[172px] rounded-xl border border-border-strong bg-bg-surface px-3 py-2.5 text-xs shadow-lg">
+      <p className="mb-2 border-b border-border-subtle pb-1.5 font-mono text-[10.5px] font-medium tabular-nums text-text-muted">
         {labelStr ? formatDateTime(labelStr) : ""}
       </p>
-      <div className="space-y-1">
+      <div className="space-y-1.5">
         {payload.map((entry, idx) => {
           const name = String(entry.name ?? "");
           const rawVal = Array.isArray(entry.value)
@@ -60,16 +70,18 @@ export function TelemetryTooltip({
           return (
             <div
               key={name || idx}
-              className="flex items-center justify-between gap-4"
+              className="flex items-center justify-between gap-5"
             >
-              <span className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300">
+              <span className="flex items-center gap-2 text-[11px] text-text-secondary">
                 <span
                   className="h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: entry.color || "#10b981" }}
+                  style={{
+                    backgroundColor: entry.color || CHART_COLORS.violet,
+                  }}
                 />
                 {name}
               </span>
-              <span className="font-mono font-medium tabular-nums text-zinc-900 dark:text-zinc-100">
+              <span className="font-mono text-[11px] font-semibold tabular-nums text-text-primary">
                 {valueFormatter ? valueFormatter(name, val) : val}
               </span>
             </div>

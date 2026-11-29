@@ -116,29 +116,47 @@ AppHealthTele/
 ├── frontend/
 │   ├── Dockerfile
 │   ├── package.json                    # Next.js 16, React 19, TypeScript, Tailwind CSS, Recharts, Lucide
-│   ├── next.config.ts
-│   ├── tailwind.config.ts
+│   ├── next.config.ts                  # Same-origin /api/v1/* proxy, devIndicators: false, turbopack.root
 │   └── src/
 │       ├── app/
-│       │   ├── layout.tsx              # Inter font, dark/light theme provider
-│       │   ├── page.tsx                # Landing / Demo quick-launch / Login redirect
+│       │   ├── globals.css             # Semantic CSS theme tokens (--surface-*, --border-*), @theme inline, dot-grid backdrop
+│       │   ├── layout.tsx              # Inter + JetBrains Mono fonts, dark/light theme root
+│       │   ├── page.tsx                # Dark-first landing hero + live-styled telemetry preview
 │       │   ├── (auth)/
 │       │   │   ├── login/page.tsx
 │       │   │   └── signup/page.tsx
-│       │   └── dashboard/
-│       │       ├── layout.tsx          # Sidebar, project switcher, theme toggle
-│       │       ├── page.tsx            # Overview: KPIs, latency/error charts + Git deploy markers
-│       │       ├── llm/page.tsx        # LLM token usage, cost breakdown, provider/model spans
-│       │       ├── incidents/page.tsx  # Clustered incidents & stack traces
-│       │       ├── diagnostics/page.tsx# Optional BYOK RAG "Pinpoint Weak Points" + Demo Chaos Controls
-│       │       └── settings/page.tsx   # API Keys, GitHub repo/ETag Sync Now, BYOK AI Settings
+│       │   └── dashboard/              # Thin route entrypoints (~17-155 lines) wiring hooks -> feature components
+│       │       ├── layout.tsx          # Server metadata wrapper around DashboardProvider + DashboardShell
+│       │       ├── page.tsx            # Overview route
+│       │       ├── llm/page.tsx        # LLM Usage route
+│       │       ├── incidents/page.tsx  # Clustered Incidents route
+│       │       ├── diagnostics/page.tsx# Optional BYOK RAG Diagnostics route
+│       │       └── settings/page.tsx   # Tabbed Project Settings route
+│       ├── config/
+│       │   ├── constants.ts            # Storage keys, window options, nav items, AI presets, quick prompts, SDK snippets
+│       │   └── queryKeys.ts            # Typed SWR cache key builders & invalidation prefixes
+│       ├── services/
+│       │   ├── types.ts                # Domain & REST API TypeScript interfaces
+│       │   ├── http.ts                 # Same-origin fetch transport, token storage, 401 redirect, FastAPI error formatting
+│       │   ├── api.ts                  # Typed REST v1 endpoints
+│       │   └── swrCache.ts             # In-memory SWR cache, request deduplication, & hover prefetching
+│       ├── context/
+│       │   └── DashboardContext.tsx    # Auth bootstrap, active project & window state, cache refresh/logout teardown
+│       ├── hooks/                      # Headless business-logic hooks (zero JSX / zero styling)
+│       │   ├── useTheme.ts
+│       │   ├── useOverviewData.ts
+│       │   ├── useLlmData.ts
+│       │   ├── useIncidentsData.ts
+│       │   ├── useDiagnostics.ts
+│       │   ├── useProjectSettings.ts
+│       │   └── useChaosStudio.ts
 │       ├── components/
-│       │   ├── charts/                 # Recharts latency (p50/p95), errors, LLM cost, deploy markers
-│       │   ├── chaos/                  # Chaos Mode interactive control panel
-│       │   └── ui/                     # Minimalist reusable UI primitives
+│       │   ├── ui/                     # 1-per-file atomic primitives (Badge, Button, CodeBlock, EmptyState, Field, Panel, SegmentedControl, SlideDrawer)
+│       │   ├── layout/                 # DashboardShell, Sidebar, ProjectSwitcher, TopCommandBar, OnboardingCard, CreateProjectForm
+│       │   ├── charts/                 # ChartTooltip, LatencyChart, TrafficErrorsChart, LlmSpendChart
+│       │   └── features/               # Pure presentational domain sections (chaos/, overview/, llm/, incidents/, diagnostics/, settings/)
 │       └── lib/
-│           ├── api.ts                  # Typed fetch client + session-only BYOK header support
-│           └── auth.ts                 # Session helpers
+│           └── formatters.ts           # Singleton Intl formatters for numbers, latency, USD, timestamps
 └── sdk/
     ├── typescript/                     # Zero-dependency TS SDK (Next.js App Router / Express)
     │   ├── package.json

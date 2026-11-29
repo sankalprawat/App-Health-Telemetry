@@ -281,6 +281,20 @@
   - `frontend`: `npm run build` (Next.js 16.4.6 Turbopack) — Compiled cleanly and generated all 10 static App Router pages (`/`, `/_not-found`, `/dashboard`, `/dashboard/diagnostics`, `/dashboard/incidents`, `/dashboard/llm`, `/dashboard/settings`, `/login`, `/signup`) with **0 errors**.
 
 
+### 2026-11-28 — Performance Analysis, Locust Stress Testing & Under-Load Profiling
+- **Status:** Completed (read-only analysis on application source; zero production code, schema, or dependency changes made).
+- **Files Added:**
+  - `PREDICTIONS.md` — Phase 1 architecture map, 10-item static bottleneck inventory, environment assumptions, and locked-in pre-test throughput/concurrency estimates.
+  - `loadtest/{seed_db,locustfile,locust_shapes,run_suite,profile_under_load,summarize_results}.py` — Isolated local SQLite benchmark seeder (10k `http_events`, 2.5k `llm_spans`, 25 `incidents`, 15 `git_commits`), Locust user classes & ramp/spike shapes, `psutil` resource monitor, and `cProfile` + SQLAlchemy query/EXPLAIN profiler.
+  - `loadtest/results/` — Raw Locust CSVs (`_stats.csv`, `_stats_history.csv`, `_failures.csv`), per-run `summary.json` & `resource_timeline.json`, `cprofile_top.txt`, `profile_report.json`, and `uvicorn_uncapped.log` across 29 isolated endpoint, rate-limit, baseline, ramp-up, soak, and spike runs.
+  - `REPORT.md` — Phase 3 predicted-vs-actual reconciliation, full stress-test metrics, profiler & `EXPLAIN QUERY PLAN` evidence, 8 ranked bottlenecks, and prioritized remediation roadmap.
+- **Files Modified:**
+  - `docs/CHANGELOG_AND_PROGRESS.md` — Logged performance analysis, load-test artifacts, and findings.
+- **Verification:**
+  - Confirmed zero application files (`backend/app/`, `frontend/`, `sdk/`) or `backend/.env` / Supabase were touched; all stress tests executed strictly against local `127.0.0.1:8009` + ephemeral local SQLite DBs.
+  - Confirmed all deliverables exist (`PREDICTIONS.md`, `REPORT.md`, `loadtest/*.py`, `loadtest/results/*`).
+
+
 ### 2026-11-28 — Settings Danger Zone: Wire `api.deleteProject`
 - **Status:** Completed and verified.
 - **Files Modified:**
@@ -290,3 +304,159 @@
 - **Verification:**
   - `frontend`: `npx tsc --noEmit` — **0 errors**.
   - `frontend`: `npm run build` (Next.js 16.4.6 Turbopack) — Compiled cleanly and generated all 10 static App Router pages with **0 errors**.
+
+
+### 2026-11-28 — Relocate Frontend (`3100`) & Backend (`8100`) Default Ports
+- **Status:** Completed and verified.
+- **Files Modified:**
+  - `frontend/package.json` — Updated `dev` (`next dev -p 3100`) and `start` (`next start -p 3100`).
+  - `frontend/src/lib/api.ts` — Updated fallback `API_BASE` from `http://localhost:8000` to `http://localhost:8100`.
+  - `frontend/Dockerfile` — Updated `NEXT_PUBLIC_API_URL` build arg to `http://localhost:8100` and `EXPOSE 3100`.
+  - `backend/.env` & `backend/app/core/config.py` — Updated `CORS_ORIGINS` from `http://localhost:3000` to `http://localhost:3100`.
+  - `backend/Dockerfile` — Updated `EXPOSE 8100` and Uvicorn `--port 8100`.
+  - `.env.example`, `docker-compose.yml`, & `README.md` — Updated port mappings, `CORS_ORIGINS`, `NEXT_PUBLIC_API_URL`, and SDK/CLI examples to `3100` / `8100`.
+  - `sdk/python/apphealthtele_sdk/client.py`, `sdk/typescript/src/client.ts`, & `sdk/typescript/src/types.ts` — Updated default `endpoint` from `http://localhost:8000` to `http://localhost:8100`.
+  - `docs/CHANGELOG_AND_PROGRESS.md` — Logged port relocation changes and verification results.
+- **Verification:**
+  - `backend` + `sdk/python`: `$env:PYTHONPATH="sdk\python;backend"; backend\.venv\Scripts\python.exe -m pytest -v backend\tests sdk\python\tests\test_python_sdk.py` — **38/38 passed**.
+  - `sdk/typescript`: `npm run build` + `node --test dist/tests/sdk.test.js` — **8/8 passed**.
+  - `frontend`: `npx tsc --noEmit` and `npm run build` (Next.js 16.4.6 Turbopack) — **0 errors**, all 10 static App Router pages generated cleanly.
+
+
+### 2026-11-29 — Frontend UI Overhaul & Performance Optimization (`feat/frontend-overhaul`)
+- **Branch:** `feat/frontend-overhaul` (branched from `master`).
+- **Status:** Completed and verified.
+- **Files Added:**
+  - `frontend/src/lib/swrCache.ts` — Zero-dependency in-memory SWR cache (`useCachedQuery`, `prefetchQuery`, `invalidateCache`, `clearAllCache`) with in-flight request deduplication and instant cached tab/window switching.
+  - `frontend/src/components/ui/primitives.tsx` — Shared UI primitives (`Panel`, `PanelHeader`, `Badge`, `Button`, `SegmentedControl`, `CodeBlock`, `EmptyState`, `SlideDrawer`, `inputClassName`, `selectClassName`).
+- **Files Modified:**
+  - `frontend/next.config.ts` & `frontend/src/lib/api.ts` — Added same-origin `/api/v1/:path*` Next.js `rewrites()` proxy and switched browser `fetch` calls to same-origin paths (eliminating CORS `OPTIONS` preflight round-trips while keeping `API_BASE_URL` intact for SDK snippets).
+  - `frontend/src/components/dashboard/DashboardContext.tsx` — Wired `invalidateCache()` into `triggerRefresh()` and `clearAllCache()` into `logout()`.
+  - `frontend/src/app/layout.tsx` & `frontend/src/app/globals.css` — Added `JetBrains_Mono` alongside `Inter`, `@theme inline` font mappings, `.bg-telemetry-grid` backdrop utility, and refined scrollbars.
+  - `frontend/src/components/chaos/ChaosControls.tsx` & `frontend/src/components/dashboard/{CreateProjectForm,DashboardShell}.tsx` — Slim left rail with workspace/project dropdown switcher and nav hover prefetching, sticky top command bar (`1h–30d` window selector, Chaos Studio slide-over drawer trigger, manual refresh), and onboarding panel.
+  - `frontend/src/components/charts/{ChartTooltip,LatencyChart,TrafficErrorsChart,LlmSpendChart}.tsx` — Horizontal-only gridlines, monospace axis ticks, elevated glass tooltip, and interactive `hiddenSeries` toggle support.
+  - `frontend/src/app/page.tsx` & `frontend/src/app/(auth)/{login,signup}/page.tsx` — Dark-first landing hero with inline SVG telemetry preview card and redesigned auth cards.
+  - `frontend/src/app/dashboard/{page,llm/page,incidents/page,diagnostics/page,settings/page}.tsx` — Upgraded all 5 dashboard views with `useCachedQuery`, direct chart imports (zero `next/dynamic` chunk flicker), interactive chart legend toggles, searchable/sortable Route Breakdown with latency bars, spend-share bars on LLM models, hover-prefetched master-detail Incidents, Quick Prompt chips + similarity bars on Diagnostics, and 4-tab Settings preserving all forms and Danger Zone confirmation.
+  - `docs/{ARCHITECTURE_AND_PLAN,EXPLANATIONS,CHANGELOG_AND_PROGRESS}.md` — Updated architecture tree, performance/UI design explanations, and change log.
+- **Verification:**
+  - `frontend`: `npx tsc --noEmit` — **0 errors**.
+  - `frontend`: `npm run build` (Next.js 16.4.6 Turbopack) — Compiled cleanly and generated all 10 static App Router pages (`/`, `/_not-found`, `/dashboard`, `/dashboard/diagnostics`, `/dashboard/incidents`, `/dashboard/llm`, `/dashboard/settings`, `/login`, `/signup`) with **0 errors**.
+
+
+### 2026-11-29 — Disable Next.js DevTools Overlay & Polish Route Table Headers (`feat/frontend-overhaul`)
+- **Status:** Completed and verified.
+- **Files Modified:**
+  - `frontend/next.config.ts` — Added `devIndicators: false` to disable Next.js's built-in floating `N` dev tools badge/overlay in `next dev`.
+  - `frontend/src/app/dashboard/page.tsx` — Added `uppercase` to sortable Route Breakdown `<button>` column headers (`Requests`, `Error %`, `p95`, `LLM Cost`) for consistent header casing.
+  - `docs/CHANGELOG_AND_PROGRESS.md` — Logged this update.
+- **Verification:**
+  - `frontend`: `npx tsc --noEmit` — **0 errors**.
+  - Next.js dev server verified running cleanly on `http://localhost:3100`.
+
+
+### 2026-11-29 — Frontend Audit Cleanup & 4-Layer Modular Restructure (`feat/frontend-overhaul`)
+- **Status:** Completed and verified.
+- **Files Added:**
+  - `frontend/src/config/{constants,queryKeys}.ts` — Centralized storage keys, time windows, nav metadata, AI preset models, quick prompts, SDK snippets, and typed SWR query key/prefix builders.
+  - `frontend/src/services/{types,http,api,swrCache}.ts` — Separated TypeScript domain interfaces, same-origin HTTP client, REST v1 API surface, and SWR cache/prefetching.
+  - `frontend/src/context/DashboardContext.tsx` — Relocated workspace/auth context wired to centralized storage keys and `services/`.
+  - `frontend/src/hooks/{useTheme,useOverviewData,useLlmData,useIncidentsData,useDiagnostics,useProjectSettings,useChaosStudio}.ts` — Headless business-logic hooks (zero JSX / zero styling).
+  - `frontend/src/components/ui/{Field,Panel,Badge,Button,SegmentedControl,CodeBlock,EmptyState,SlideDrawer,index}.tsx` (`index.ts`) — Split atomic UI primitives 1-per-file using semantic CSS theme tokens.
+  - `frontend/src/components/layout/{CreateProjectForm,ProjectSwitcher,Sidebar,TopCommandBar,OnboardingCard,DashboardShell}.tsx` — Decomposed app shell components.
+  - `frontend/src/components/features/chaos/ChaosControls.tsx`, `overview/{OverviewKpiStrip,RouteBreakdownTable,RecentCommitsPanel}.tsx`, `llm/{LlmKpiStrip,ModelBreakdownTable,RecentSpansTable}.tsx`, `incidents/{IncidentList,IncidentDetailPanel}.tsx`, `diagnostics/{ByokConfigBar,DiagnosticPromptBar,DiagnosticReport}.tsx`, `settings/{GeneralGitTab,ApiKeysTab,AiByokTab,SdkQuickstartTab}.tsx` — Pure presentational domain sections.
+- **Files Modified:**
+  - `frontend/next.config.ts` — Added `turbopack.root` to eliminate external `package-lock.json` warning alongside `devIndicators: false` and `/api/v1/*` rewrites.
+  - `frontend/src/app/globals.css` & `frontend/src/app/layout.tsx` — Added semantic CSS theme tokens (`--surface-*`, `--border-*`, `--panel-shadow`) mapped via `@theme inline` and removed `scroll-behavior: smooth` on `html` to clear Next.js 16 dev route-transition warnings.
+  - `frontend/src/lib/formatters.ts` — Removed dead `formatShortTime` export and updated type import to `@/services/types`.
+  - `frontend/src/components/charts/{ChartTooltip,LatencyChart,TrafficErrorsChart,LlmSpendChart}.tsx` — Updated imports to `@/services/types` and tooltip surfaces to semantic tokens.
+  - `frontend/src/app/{page,(auth)/login/page,(auth)/signup/page,dashboard/layout,dashboard/page,dashboard/llm/page,dashboard/incidents/page,dashboard/diagnostics/page,dashboard/settings/page}.tsx` — Converted pages to thin composition entrypoints wired to `hooks/` and `components/features/`.
+  - `docs/{ARCHITECTURE_AND_PLAN,EXPLANATIONS,CHANGELOG_AND_PROGRESS}.md` — Updated architecture tree, 4-layer explanation, and changelog.
+- **Files Deleted:**
+  - `frontend/src/components/charts/TelemetryCharts.tsx` (unused barrel)
+  - `frontend/src/components/ui/primitives.tsx` (split into 1-per-file primitives)
+  - `frontend/src/lib/{api,swrCache}.ts` (moved into `services/`)
+  - `frontend/src/components/dashboard/` (moved into `context/` and `components/layout/`)
+  - `frontend/src/components/chaos/` (moved into `components/features/chaos/`)
+- **Verification:**
+  - `frontend`: `npx tsc --noEmit` — **0 errors**.
+  - `frontend`: `npm run build` (Next.js 16.4.6 Turbopack) — Compiled cleanly with **0 errors** and **0 warnings** (`turbopack.root` resolved external lockfile warning); generated all 10 static App Router routes.
+  - Dev servers confirmed live on `http://localhost:3100` (Next.js) and `http://127.0.0.1:8100` (FastAPI).
+
+
+
+### 2026-11-29 — 3-Pass Dual-Theme UI Redesign (`UI_SPEC.md` + Sentry Web Vitals Density)
+- **Status:** Completed and verified across all 3 passes (zero changes to `services/`, `context/`, business-logic `hooks/`, or `backend/`/`sdk/`).
+- **Files Added:**
+  - `frontend/src/components/charts/HealthDonutCard.tsx` — Compact 1/3-width segmented HTTP health donut ring card (`2xx`/`4xx`/`5xx` real telemetry shares + `Ring | Bars` toggle to view `TrafficErrorsChart`).
+- **Files Modified:**
+  - **Pass 1 (Tokens & App Shell):**
+    - `frontend/src/app/globals.css`, `frontend/src/app/layout.tsx`, `frontend/src/hooks/useTheme.ts` — Added `UI_SPEC.md` Light Mode and Dark Plum-Obsidian CSS variables (`data-theme="light" | "dark"` + `.dark`), native `color-scheme` sync, pre-paint theme init script, `Inter` (`400`–`700`) + `JetBrains Mono` (`tabular-nums`) typography, and tokenized focus/selection/grid styles.
+    - `frontend/src/components/ui/{Field,Panel,Badge,Button,SegmentedControl,SlideDrawer,EmptyState,CodeBlock}.tsx` — Eliminated Light Mode dark-input leaks, added translucent status pills, joined Sentry-style segmented filter bar dividers, and added `--bg-terminal` stack-trace highlighting (`highlightStackTrace`) to `CodeBlock`.
+    - `frontend/src/components/layout/{Sidebar,ProjectSwitcher,TopCommandBar,DashboardShell,OnboardingCard,CreateProjectForm}.tsx` — Added 3px solid `var(--accent-primary)` left active-nav bar, bordered repo/branch pill, joined `1h–30d` segmented bar, `Chaos Studio` trigger, and tokenized theme/drawer styling.
+  - **Pass 2 (Overview & LLM Usage):**
+    - `frontend/src/components/charts/{ChartTooltip,LatencyChart,TrafficErrorsChart,LlmSpendChart}.tsx` — Updated Recharts series palette (`#6C5FC7`, `#E8458B`, `#F59E42`, `#22C55E`) and theme-aware tooltips/axes/gridlines.
+    - `frontend/src/app/dashboard/page.tsx` & `frontend/src/components/features/overview/{OverviewKpiStrip,RouteBreakdownTable,RecentCommitsPanel}.tsx` — Refactored Overview to 1:2 asymmetric hero chart row + compact 2-row 5-column KPI strip with `?` tooltips and status pills + full-width search + dense Route Breakdown table + Recent Deploys list.
+    - `frontend/src/app/dashboard/llm/page.tsx` & `frontend/src/components/features/llm/{LlmKpiStrip,ModelBreakdownTable,RecentSpansTable}.tsx` — Applied matching compact 4-column KPI strip, inline chart legend, and dense table styling.
+  - **Pass 3 (Incidents, Diagnostics, Settings, Auth & Landing):**
+    - `frontend/src/app/dashboard/incidents/page.tsx` & `frontend/src/components/features/incidents/{IncidentList,IncidentDetailPanel}.tsx` — Compact active violet incident cards, tinted status pills, and `--bg-terminal` syntax-highlighted stack trace panel.
+    - `frontend/src/app/dashboard/diagnostics/page.tsx` & `frontend/src/components/features/diagnostics/{ByokConfigBar,DiagnosticPromptBar,DiagnosticReport}.tsx` — Tokenized BYOK selects/inputs/checkbox, primary `Ask` button, quick prompt chips, and evidence cards.
+    - `frontend/src/app/dashboard/settings/page.tsx` & `frontend/src/components/features/settings/{GeneralGitTab,ApiKeysTab,AiByokTab,SdkQuickstartTab}.tsx`, `frontend/src/components/features/chaos/ChaosControls.tsx`, `frontend/src/app/(auth)/{login,signup}/page.tsx` — Tokenized all Light/Dark inputs, Danger Zone, API key terminal box, Chaos Studio cards, and auth forms.
+    - `frontend/src/app/page.tsx` — Aligned landing surfaces, SVG preview palette, and `150ms ease-out` hover borders to Dark Plum-Obsidian tokens (`#151021` / `#1E172E` / `#33274D`).
+  - `docs/{EXPLANATIONS,CHANGELOG_AND_PROGRESS}.md` — Documented dual-theme architecture and Pass 1–3 verification results.
+- **Verification:**
+  - Color leak audit across `frontend/src`: Only `SlideDrawer.tsx` modal overlay backdrop (`bg-black/50`) remains; zero dark input/surface leaks in Light Mode.
+  - `frontend`: `npx tsc --noEmit` — **0 errors** (exit code `0`).
+  - `frontend`: `npm run build` (Next.js 16.4.6 Turbopack) — Compiled cleanly in 6.3s and generated all 10 static App Router pages (`/`, `/_not-found`, `/dashboard`, `/dashboard/diagnostics`, `/dashboard/incidents`, `/dashboard/llm`, `/dashboard/settings`, `/login`, `/signup`) with **0 errors**.
+
+
+
+### 2026-11-29 — Light/Dark Toggle Fix & Sentry Web Vitals Structural JSX Overhaul
+- **Status:** Completed and verified (zero changes to `services/`, `context/`, business-logic `hooks/`, or `backend/`/`sdk/`).
+- **Files Modified:**
+  - **Light/Dark Theme Fix:**
+    - `frontend/src/app/globals.css` — Replaced `.dark, [data-theme="dark"]` with `html.dark` and bound Light Mode (`#F7F6FA`, `#FFFFFF`, `#E4E0EE`, `#1F192E`) strictly to `:root`, with `@custom-variant dark (&:where(.dark, .dark *));`.
+    - `frontend/src/app/layout.tsx` & `frontend/src/hooks/useTheme.ts` — Removed hardcoded `data-theme="dark"` / `dark` from `<html>` in JSX; wired `THEME_INIT_SCRIPT` and `toggleTheme` solely to `document.documentElement.classList.toggle("dark", ...)` and removed stale `data-theme` attributes.
+  - **Slimmer 6px Chrome, 200px Rail & Joined Top Filter Strip:**
+    - `frontend/src/components/ui/{Panel,Field,Button,SegmentedControl,CodeBlock}.tsx` — Tightened border-radius to `rounded-md` (6px) and `PanelHeader` padding to `px-4 py-3`.
+    - `frontend/src/components/layout/{Sidebar,ProjectSwitcher,TopCommandBar,DashboardShell}.tsx` — Narrowed sidebar to `200px` with flush `3px` left violet accent bar (`border-l-[3px]`), added two-tier `TopCommandBar` with joined `Project / Branch ▾ | 1h | 6h | 24h | 7d | 30d` segmented filter bar directly under the page header.
+  - **Overview, LLM Usage & Incidents Structural Overhaul:**
+    - `frontend/src/app/dashboard/page.tsx`, `frontend/src/components/charts/HealthDonutCard.tsx`, `frontend/src/components/features/overview/{OverviewKpiStrip,RouteBreakdownTable}.tsx` — Restructured Overview JSX to `4:8` asymmetric hero chart row (`HealthDonutCard` + `LatencyChart`) above the ultra-compact 2-line `p-3` 5-column KPI strip, followed by a full-width (`w-full`) standalone `Filter routes or method...` search bar directly above the dense Route Breakdown table.
+    - `frontend/src/app/dashboard/llm/page.tsx`, `frontend/src/components/features/llm/LlmKpiStrip.tsx`, `frontend/src/app/dashboard/incidents/page.tsx`, `frontend/src/components/features/incidents/IncidentList.tsx` — Aligned to `max-w-[1360px]`, `gap-3`, `rounded-md`, and 2-line compact KPI density.
+  - `docs/{EXPLANATIONS,CHANGELOG_AND_PROGRESS}.md` — Logged root-cause fix, structural JSX changes, and verification results.
+- **Verification:**
+  - `frontend`: `npx tsc --noEmit` — **0 errors** (exit code `0`).
+  - `frontend`: `npm run build` (Next.js 16.4.6 Turbopack) — Compiled cleanly in 6.6s and generated all 10 static App Router pages with **0 errors**.
+  - Verified compiled CSS defines Light Mode (`#f7f6fa` / `#fff`) on `:root` and Dark Mode (`#151021` / `#1e172e`) strictly on `html.dark`.
+
+
+
+### 2026-11-29 — Active Selection Contrast & Opaque Chaos Studio Drawer Fix
+- **Status:** Completed and verified (zero changes to `services/`, `context/`, `hooks/`, or `backend/`/`sdk/`).
+- **Files Modified:**
+  - `frontend/src/app/globals.css` — Boosted `--nav-active-bg` (`rgba(108, 95, 199, 0.16)` light / `rgba(124, 92, 255, 0.24)` dark) and added `--nav-active-text`.
+  - `frontend/src/components/layout/Sidebar.tsx` — Normalized trailing slashes on `pathname`, applied high-contrast active border + tint + text (`border-[#6C5FC7] bg-[#6C5FC7]/16 text-[#4C3DB5] dark:border-[#7C5CFF] dark:bg-[#7C5CFF]/25 dark:text-white`), and added a right-aligned active indicator dot.
+  - `frontend/src/components/ui/SegmentedControl.tsx` & `frontend/src/components/layout/{TopCommandBar,ProjectSwitcher}.tsx` — Switched active segmented controls (`1h–30d`, `Ring | Bars`, Incidents status tabs, Settings tabs) to solid violet (`#6C5FC7` / `#7C5CFF`) with crisp white text, highlighted active project dropdown items, and gave dropdown menus opaque `#FFFFFF` / `#1E172E` surfaces.
+  - `frontend/src/components/features/incidents/IncidentList.tsx` — Applied `border-l-[3px]` + ring + high-contrast violet tint on selected incident cards.
+  - `frontend/src/components/charts/HealthDonutCard.tsx`, `frontend/src/app/dashboard/{page,llm/page}.tsx`, & `frontend/src/components/features/overview/RouteBreakdownTable.tsx` — Added bordered active pills on chart series toggles and highlighted the actively sorted Route Breakdown column header with `ArrowUp` / `ArrowDown`.
+  - `frontend/src/components/ui/SlideDrawer.tsx` & `frontend/src/components/features/chaos/ChaosControls.tsx` — Darkened backdrop overlay (`bg-black/65 backdrop-blur-sm`), enforced 100% opaque `#FFFFFF` / `#1E172E` drawer container + crisp header bar, and updated Chaos Studio info banner and scenario cards for crisp contrast.
+  - `docs/CHANGELOG_AND_PROGRESS.md` — Logged selection-state and drawer readability fixes.
+- **Verification:**
+  - `frontend`: `npx tsc --noEmit` — **0 errors** (exit code `0`).
+  - `frontend`: `npm run build` (Next.js 16.4.6 Turbopack) — Compiled cleanly in 1.6s and generated all 10 static App Router routes with **0 errors**.
+
+
+
+### 2026-11-29 — 3-Theme Switcher (`AppTele - Light`, `AppTele - Dark`, `AppTele - Default`)
+- **Status:** Completed and verified (zero changes to `services/`, `context/`, business-logic `hooks/`, or `backend/`/`sdk/`).
+- **Files Modified:**
+  - `frontend/src/config/constants.ts` — Added `ThemeId` (`"light" | "dark" | "default"`) and `THEME_OPTIONS` metadata (`AppTele - Light`, `AppTele - Dark`, `AppTele - Default` with color swatches).
+  - `frontend/src/app/globals.css` — Added 3-theme CSS token scopes: `:root` (`AppTele - Light`), `html.theme-default` (`AppTele - Default`), and `html.theme-hc-dark` (`AppTele - Dark` high-contrast `#09090B` / `#121216` / `#FAFAFA` / `#2563EB`), plus semantic `--accent-bright`, `--nav-active-text`, `--banner-warn-bg`, and terminal header/border tokens.
+  - `frontend/src/app/layout.tsx` & `frontend/src/hooks/useTheme.ts` — Updated `THEME_INIT_SCRIPT` and `useTheme()` (`{ theme, setTheme }`) to apply `dark` + `theme-default` (`default`), `dark` + `theme-hc-dark` (`dark`), or clean `:root` (`light`), defaulting to `default` when unset.
+  - `frontend/src/components/layout/{DashboardShell,Sidebar}.tsx` — Converted the sidebar Light/Dark toggle button into an accessible upward dropdown menu (`AppTele - Light`, `AppTele - Dark`, `AppTele - Default`) with swatches, active highlight, and Escape/outside-click handling.
+  - `frontend/src/components/ui/{SegmentedControl,SlideDrawer,CodeBlock}.tsx`, `frontend/src/components/layout/{TopCommandBar,ProjectSwitcher}.tsx`, `frontend/src/components/features/{incidents/IncidentList,chaos/ChaosControls}.tsx` — Replaced hardcoded purple hex overrides with CSS theme tokens so `AppTele - Dark` renders in true high-contrast carbon without purple bleed.
+  - `docs/{EXPLANATIONS,CHANGELOG_AND_PROGRESS}.md` — Documented 3-theme architecture and verification results.
+- **Verification:**
+  - Hardcoded purple check across `frontend/src/components` and `frontend/src/app/dashboard`: zero hardcoded UI purple overrides remain (`ChartTooltip.tsx` chart palette only).
+  - `frontend`: `npx tsc --noEmit` — **0 errors** (exit code `0`).
+  - `frontend`: `npm run build` (Next.js 16.4.6 Turbopack) — Compiled in 1.78s and generated all 10 static App Router routes with **0 errors**.
+  - Production CSS check confirmed `:root`, `html.theme-default`, and `html.theme-hc-dark` token blocks in the built CSS chunk.

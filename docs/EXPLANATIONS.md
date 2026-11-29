@@ -207,3 +207,92 @@
 ### Batch 4: Python/TS SDKs & Frontend State Fixes
 - **SDK parity & accuracy:** Both SDKs now clamp `batch_size <= 500` and truncate all string fields to backend limits. Python `AppHealthMiddleware` leaves `status_code = None` until a response starts or `Exception` is raised (so `asyncio.CancelledError` propagates without creating fake 500s), `LlmTraceSpan.record_response` swallows malformed usage errors, and `shutdown()` joins for `timeout_s + 0.5`. TypeScript `expressMiddleware` prepends `req.baseUrl` to `req.route.path`, `traceLlmCall` isolates `extractUsage` errors and clamps invalid tokens, and `TelemetryClient.shutdown()` awaits any in-flight `flushPromise` and drains trailing items.
 - **Frontend state & API client:** `api.ts` formats FastAPI 422 validation arrays cleanly and clears/redirects on `401 && auth` (excluding `/login`/`/signup`); `/dashboard/llm` consumes `LlmMetricsResponse.timeseries` without fetching Overview; Settings separates project-switch resets from form sync; Incidents guards against races and stale detail overwrites; Diagnostics resets state cleanly across projects; Layout renders `createError` visibly outside `showCreateForm`.
+
+
+---
+
+## Frontend Overhaul & Performance Optimization (`feat/frontend-overhaul`)
+
+### What We Built
+- **Same-Origin Proxy & Zero-Flash SWR Layer (`next.config.ts`, `lib/api.ts`, `lib/swrCache.ts`):**
+  - Added Next.js `rewrites()` mapping `/api/v1/:path*` to the FastAPI backend so browser requests from `localhost:3100` stay same-origin and avoid CORS `OPTIONS` preflight round-trips on every authenticated `GET`/`POST`.
+  - Built a lightweight, zero-dependency in-memory SWR cache (`useCachedQuery`, `prefetchQuery`, `invalidateCache`, `clearAllCache`) that deduplicates in-flight fetches (including React StrictMode double mounts), preserves stale data across tab/window switches for instant 0ms renders, and clears on logout.
+- **Design System & Primitives (`layout.tsx`, `globals.css`, `components/ui/primitives.tsx`):**
+  - Paired `Inter` with `JetBrains Mono` (`tabular-nums`), added layered dark/light surface contrast, ambient dot-grid backdrops (`.bg-telemetry-grid`), and reusable primitives (`Panel`, `PanelHeader`, `Badge`, `Button`, `SegmentedControl`, `CodeBlock`, `EmptyState`, `SlideDrawer`).
+- **Redesigned App Shell, Chaos Studio Drawer & Interactive Views:**
+  - Replaced the crowded sidebar with a slim navigation rail featuring a workspace switcher dropdown and hover-triggered route prefetching, paired with a sticky top command bar (`1h–30d` window selector, `Chaos Studio` slide-over drawer, and manual refresh).
+  - Removed `next/dynamic` chart chunk-load flicker, added interactive series-toggle legend pills on Recharts panels, added search/sort + latency/spend-share bars to tables, added hover prefetching on Incidents, quick prompt chips + similarity bars on Diagnostics, and split Settings into 4 focused tabs.
+
+### Key Design Decisions & Trade-offs
+- **Custom 180-line SWR Cache vs. External Data Library:** Avoided adding external client cache dependencies while gaining exact control over cache keys (`overview:`, `routes:`, `commits:`, `llm:`, `incidents:`, `incident-detail:`, `api-keys:`, `ai-config:`), hover pre-warming, and immediate logout teardown.
+- **Same-Origin Rewrite Proxy vs. Cross-Origin CORS Tuning:** Proxying `/api/v1/*` through Next.js eliminates browser `OPTIONS` preflights entirely in both local dev and Docker/reverse-proxy setups while keeping `API_BASE_URL` intact for SDK copy snippets.
+
+
+---
+
+## Frontend 4-Layer Modular Refactor (`feat/frontend-overhaul`)
+
+### What We Built
+- **4-Layer Separation (`config/` -> `services/` -> `hooks/` -> `components/` + `app/`):**
+  - `config/{constants,queryKeys}.ts`: Centralized storage keys, window options, nav metadata, AI preset default models, quick prompts, SDK snippets, and typed SWR key/prefix builders.
+  - `services/{types,http,api,swrCache}.ts`: Separated pure TypeScript interfaces, same-origin HTTP transport, REST endpoint wrappers, and in-memory SWR caching/prefetching.
+  - `context/DashboardContext.tsx` & `hooks/*`: Extracted all data fetching, AbortController cancellation, sorting/filtering, validation, and cache invalidation into headless hooks (`useTheme`, `useOverviewData`, `useLlmData`, `useIncidentsData`, `useDiagnostics`, `useProjectSettings`, `useChaosStudio`) with zero JSX or styling.
+  - `components/{ui,layout,charts,features}/*` & `app/globals.css`: Split `primitives.tsx` into 1-component-per-file UI atoms, decomposed `DashboardShell` into focused layout components, grouped pure presentational feature sections under `components/features/`, and defined semantic CSS theme variables (`--surface-canvas`, `--surface-panel`, `--surface-inset`, `--border-subtle`, etc.) mapped via `@theme inline`.
+- **Dead Code & Dev Warning Cleanup:** Removed unused `TelemetryCharts.tsx`, unused `formatShortTime`, dead `prevProjectIdRef` in Incidents, duplicated `PRESET_DEFAULT_MODELS`, `scroll-behavior: smooth` on `html`, and added `turbopack.root` in `next.config.ts`.
+
+### Key Design Decisions & Trade-offs
+- **Headless Hooks + Pure Presentational Sections:** Future UI overhauls only swap `components/` or semantic CSS variables in `globals.css` without risking regressions in auth, SWR caching, AbortControllers, or backend contracts.
+- **Trade-off:** Increases file count (~47 focused files under ~210 lines each instead of 400–850-line page monoliths), making individual pieces trivial to read, test, or replace independently.
+
+
+
+---
+
+## Dual-Theme Sentry Web Vitals Redesign (Passes 1–3)
+
+### What We Built
+- **Pass 1 — Dual-Theme Token System & App Shell (`globals.css`, `layout.tsx`, `useTheme.ts`, `components/ui/*`, `components/layout/*`):**
+  - Implemented the full Light Mode (`#F7F6FA` canvas, `#FFFFFF` surface, `#F0EEF6` subtle, `#E4E0EE`/`#CFC8E0` borders, `#1F192E`/`#655C7A`/`#8C83A3` text, `#6C5FC7` violet primary) and Dark Plum Mode (`#151021` canvas, `#1E172E` surface, `#281F3D` subtle, `#110D1B` terminal, `#33274D`/`#564380` borders, `#F6F5FA`/`#A69BBF`/`#72668E` text, `#7C5CFF` violet primary, `#E8458B` magenta secondary) CSS variable palettes toggled via `data-theme="light" | "dark"` + `.dark` class.
+  - Set `color-scheme: light | dark` on theme roots and tokenized `Field.tsx` (`inputClassName`, `selectClassName`) so native `<select>` dropdowns, inputs, and checkboxes render cleanly in Light Mode without dark background leaks.
+  - Updated `Sidebar.tsx` with a 3px solid `var(--accent-primary)` left indicator bar + tinted active background (`--nav-active-bg`), and upgraded `TopCommandBar.tsx` + `SegmentedControl.tsx` into a single joined bordered Sentry-style segmented time-range filter bar (`1h | 6h | 24h | 7d | 30d`), compact repo/branch pill, `Chaos Studio` trigger, and `Refresh` button.
+- **Pass 2 — Overview & LLM Usage Density (`HealthDonutCard.tsx`, `charts/*`, `features/overview/*`, `features/llm/*`, `dashboard/page.tsx`, `dashboard/llm/page.tsx`):**
+  - Reordered Overview into a **1:2 asymmetric hero chart row** (`HealthDonutCard` segmented 2xx/4xx/5xx ring with `Ring | Bars` toggle on the left 1/3 + `Latency (p50 & p95) + Deploy Markers` wide chart with inline color-dot legend on the right 2/3), followed by a **compact 2-row 5-column KPI strip** (`Total Requests`, `Error Rate`, `p95 Latency`, `Open Incidents`, `LLM Spend` with `?` tooltips, bold tabular-nums values, tinted status pills, and muted sub-chips).
+  - Styled `RouteBreakdownTable.tsx`, `RecentCommitsPanel.tsx`, `LlmKpiStrip.tsx`, `ModelBreakdownTable.tsx`, and `RecentSpansTable.tsx` with dense `11px` uppercase letter-spaced headers, full-width search bar + `SDK Setup` button, and unified `#6C5FC7` / `#F59E42` / `#E8458B` / `#22C55E` chart & bar palettes.
+- **Pass 3 — Incidents, Diagnostics, Settings, Auth & Landing (`incidents/*`, `diagnostics/*`, `settings/*`, `CodeBlock.tsx`, `ChaosControls.tsx`, `login/signup`, `app/page.tsx`):**
+  - Tightened `IncidentList.tsx` cards with active violet ring/border and tinted status pills (`Open`, `Resolved`, `Ignored`), and enhanced `CodeBlock.tsx` with `--bg-terminal` (`#110D1B`) and lightweight stack-trace line highlighting (`highlightStackTrace`) for `IncidentDetailPanel.tsx`.
+  - Audited and tokenized every form input, `<select>`, prompt chip, and BYOK field in `Diagnostics` and `Settings`, and aligned `app/page.tsx` to the Dark Plum-Obsidian palette (`#151021` / `#1E172E` / `#33274D`) with `150ms ease-out` hover border transitions (`hover:border-[#564380]`).
+
+### Key Design Decisions & Trade-offs
+- **Dual `.dark` + `data-theme` Synchronization & Pre-Paint Init Script:** Keeping both `data-theme="light" | "dark"` and the `.dark` class in sync from a pre-paint `<head>` script and `useTheme.ts` eliminates Light Mode initial-paint flash while preserving Tailwind v4 `dark:` ergonomics.
+- **Zero Business-Logic Changes:** All data fetching (`services/api.ts`, `swrCache.ts`), state (`DashboardContext.tsx`), routing, and headless feature hooks (`useOverviewData`, `useLlmData`, `useIncidentsData`, `useDiagnostics`, `useProjectSettings`, `useChaosStudio`) remained untouched.
+
+
+---
+
+## Light/Dark Mode Fix & Sentry Web Vitals Structural Overhaul
+
+### What We Fixed & Restructured
+- **Single-Source-of-Truth Theme Toggle (`globals.css`, `layout.tsx`, `useTheme.ts`):**
+  - Removed the dual `data-theme="dark"` + `.dark` OR-selector conflict where `layout.tsx` hardcoded `data-theme="dark"` on `<html>`.
+  - Bound **Light Mode** (`#F7F6FA` canvas, `#FFFFFF` cards, `#E4E0EE` borders, `#1F192E` text, `#6C5FC7` accent) strictly to `:root`, and **Dark Plum Mode** (`#151021` canvas, `#1E172E` cards, `#33274D` borders, `#F6F5FA` text, `#7C5CFF` accent) strictly to `html.dark`.
+  - Updated `THEME_INIT_SCRIPT` in `layout.tsx` and `useTheme.ts` so `html.classList.toggle("dark", ...)` is the sole theme driver and any stale `data-theme` attribute is cleared.
+- **Slimmer 6px Chrome, 200px Rail & Joined Top Filter Strip (`ui/*`, `Sidebar.tsx`, `TopCommandBar.tsx`, `DashboardShell.tsx`):**
+  - Tightened card/input/button/control corners from `rounded-xl`/`rounded-lg` to `rounded-md` (6px) and grid gaps to `gap-3`.
+  - Narrowed the desktop sidebar to `200px` with flush `3px` left violet accent bars (`border-l-[3px]`) on the active route instead of rounded pill backgrounds.
+  - Added a joined bordered segmented filter bar directly beneath the page header (`Project / Branch ▾ | 1h | 6h | 24h | 7d | 30d` + repo badge).
+- **Overview & LLM Usage Structural JSX Overhaul (`dashboard/page.tsx`, `HealthDonutCard.tsx`, `OverviewKpiStrip.tsx`, `RouteBreakdownTable.tsx`, `dashboard/llm/page.tsx`, `LlmKpiStrip.tsx`):**
+  - Reordered Overview into: **Row 1** (`lg:grid-cols-12` asymmetric 4:8 hero chart row with `HealthDonutCard` segmented `2xx`/`4xx`/`5xx` donut gauge on the left and wide `Latency (p50 & p95) + Deploys` chart on the right) -> **Row 2** (ultra-compact 2-line 5-column KPI strip below the charts, `p-3`) -> **Row 3** (full-width standalone `Filter routes or method...` search bar above the dense Route Breakdown table with `py-2.5` rows and `11px` uppercase headers) -> **Row 4** (`RecentCommitsPanel`).
+
+
+---
+
+## 3-Theme System (`AppTele - Light`, `AppTele - Dark`, `AppTele - Default`)
+
+### What We Built
+- **Three Distinct Themes (`globals.css`, `constants.ts`, `layout.tsx`, `useTheme.ts`):**
+  - **AppTele - Light (`:root`):** Crisp Sentry-inspired light theme (`#F7F6FA` canvas, `#FFFFFF` cards, `#E4E0EE` borders, `#1F192E` text, `#6C5FC7` violet accent).
+  - **AppTele - Default (`html.theme-default` + `.dark`):** Deep plum-obsidian purple theme (`#151021` canvas, `#1E172E` cards, `#33274D` borders, `#F6F5FA` text, `#7C5CFF` violet accent).
+  - **AppTele - Dark (`html.theme-hc-dark` + `.dark`):** High-contrast carbon dark theme (`#09090B` canvas, `#121216` cards, `#27272F` borders, `#FAFAFA` crisp text, `#2563EB` electric blue accent).
+- **Theme Dropdown Switcher (`Sidebar.tsx`, `DashboardShell.tsx`):**
+  - Replaced the binary Light/Dark toggle button at the bottom of the sidebar with an upward dropdown menu displaying dual-tone theme color swatches, explicit theme names (`AppTele - Light`, `AppTele - Dark`, `AppTele - Default`), and active checkmarks.
+  - Replaced all remaining hardcoded purple hex overrides across `Sidebar.tsx`, `TopCommandBar.tsx`, `ProjectSwitcher.tsx`, `SegmentedControl.tsx`, `IncidentList.tsx`, `SlideDrawer.tsx`, `ChaosControls.tsx`, and `CodeBlock.tsx` with semantic CSS tokens (`--accent-primary`, `--accent-bright`, `--nav-active-bg`, `--nav-active-text`, `--banner-warn-bg`) so every theme renders cohesively.

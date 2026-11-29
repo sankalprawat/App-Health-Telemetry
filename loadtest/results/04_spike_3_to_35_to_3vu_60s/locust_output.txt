@@ -1,0 +1,50 @@
+EXIT=1
+--- STDOUT ---
+
+--- STDERR ---
+[2026-11-28 21:45:48,258] Sankalp/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-28 21:45:48,261] Sankalp/INFO/locust.runners: Shape test starting.
+[2026-11-28 21:45:48,261] Sankalp/INFO/locust.runners: Shape worker starting
+[2026-11-28 21:45:48,261] Sankalp/INFO/locust.runners: Shape test updating to 3 users at 3.00 spawn rate
+[2026-11-28 21:45:48,262] Sankalp/INFO/locust.runners: Ramping to 3 users at a rate of 3.00 per second
+[2026-11-28 21:45:48,262] Sankalp/INFO/locust.runners: All users spawned: {"MixedWorkloadUser": 3} (3 total users)
+[2026-11-28 21:46:03,374] Sankalp/INFO/locust.runners: Shape test updating to 35 users at 35.00 spawn rate
+[2026-11-28 21:46:03,375] Sankalp/INFO/locust.runners: Ramping to 35 users at a rate of 35.00 per second
+[2026-11-28 21:46:03,376] Sankalp/INFO/locust.runners: All users spawned: {"MixedWorkloadUser": 35} (35 total users)
+[2026-11-28 21:46:28,615] Sankalp/INFO/locust.runners: Shape test updating to 3 users at 35.00 spawn rate
+[2026-11-28 21:46:28,615] Sankalp/INFO/locust.runners: Ramping to 3 users at a rate of 35.00 per second
+[2026-11-28 21:46:28,622] Sankalp/INFO/locust.runners: All users spawned: {"MixedWorkloadUser": 3} (3 total users)
+[2026-11-28 21:46:48,735] Sankalp/INFO/locust.runners: Shape test stopping
+[2026-11-28 21:46:48,978] Sankalp/INFO/locust.main: Shape test completed, shutting down
+[2026-11-28 21:46:48,978] Sankalp/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /incidents                                                                     9    1(11.11%) |   6022      36   16472   7100 |    0.16        0.02
+GET      GET /metrics/llm                                                                  10    5(50.00%) |   8640      22   18007   9000 |    0.18        0.09
+GET      GET /metrics/overview                                                             26   18(69.23%) |  10114     127   19176   9000 |    0.46        0.32
+GET      GET /metrics/routes                                                               11    4(36.36%) |  14430    7936   19001  16000 |    0.19        0.07
+POST     POST /ingest (50+10)                                                               8    5(62.50%) |   7330      59   17730   8900 |    0.14        0.09
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                        64   33(51.56%) |   9702      22   19176   8900 |    1.13        0.58
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /incidents                                                                       7100   8600   8700   8900  16000  16000  16000  16000  16000  16000  16000      9
+GET      GET /metrics/llm                                                                     9000   9000  16000  18000  18000  18000  18000  18000  18000  18000  18000     10
+GET      GET /metrics/overview                                                                9000  15000  16000  16000  18000  18000  19000  19000  19000  19000  19000     26
+GET      GET /metrics/routes                                                                 16000  18000  18000  18000  18000  19000  19000  19000  19000  19000  19000     11
+POST     POST /ingest (50+10)                                                                 8900   8900   8900   8900  18000  18000  18000  18000  18000  18000  18000      8
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           8900  10000  16000  16000  18000  18000  19000  19000  19000  19000  19000     64
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+18                 GET GET /metrics/overview: LocustBadStatusCode(code=500)                                            
+5                  POST POST /ingest (50+10): LocustBadStatusCode(code=500)                                            
+5                  GET GET /metrics/llm: LocustBadStatusCode(code=500)                                                 
+4                  GET GET /metrics/routes: LocustBadStatusCode(code=500)                                              
+1                  GET GET /incidents: LocustBadStatusCode(code=500)                                                   
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

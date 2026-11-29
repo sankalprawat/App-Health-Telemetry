@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /metrics/overview,LocustBadStatusCode(code=500),5,2026-11-28T16:10:52Z,2026-11-28T16:11:09Z
